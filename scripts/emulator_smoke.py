@@ -147,6 +147,30 @@ class Smoke:
             raise Failure("ön plandaki etkinlik okunamadı")
         return any(PACKAGE in line for line in resumed)
 
+    def killed_by_system(self, start):
+        """Android, uygulamayı bağlı olduğu bir sistem süreci kapandığı için mi sonlandırdı?"""
+        return any("Killing" in line and PACKAGE in line and "in dying proc" in line for line in self.log.lines()[start:])
+
+    def launch_to_menu(self, has_save):
+        """Uygulamayı açar, ana menüyü bekler ve günlükteki başlangıç satırını döndürür.
+
+        Öykünücüde Google Play Hizmetleri yeniden başlarsa Android ona bağlı uygulamaları da
+        kapatır. Yalnızca bu durumda (günlükte açıkça görülür) yeniden açılır ve rapora yazılır.
+        """
+        for _ in range(3):
+            mark = self.log.mark()
+            self.launch()
+            self.log.wait(rf"MainMenuShown hasSave={has_save}", mark, 240)
+            self.log.wait(r"MenuButtons main", mark, 120)
+            time.sleep(6)
+            if self.running():
+                return mark
+            if not self.killed_by_system(mark):
+                raise Failure("uygulama açıldıktan hemen sonra kapandı")
+            self.note("  uyarı: bir sistem süreci kapandığı için Android uygulamayı sonlandırdı; yeniden açılıyor")
+            time.sleep(20)
+        raise Failure("uygulama üç denemede de sistem tarafından sonlandırıldı")
+
     # ---- Adımlar ----
     def prepare(self):
         adb("wait-for-device", timeout=300)
@@ -178,11 +202,7 @@ class Smoke:
             raise Failure(out[-500:])
 
     def first_launch(self):
-        mark = self.log.mark()
-        self.launch()
-        self.log.wait(r"MainMenuShown hasSave=0", mark, 240)
-        self.log.wait(r"MenuButtons main", mark, 120)
-        time.sleep(6)
+        self.launch_to_menu(0)
         self.screenshot("ana-menu")
         return self.log.last(r"\[ViceTest\] (Ready .*)$").group(1)
 
@@ -255,15 +275,15 @@ class Smoke:
         controls = self.points("Controls")
         gas, brake = controls["gas"], controls["brake"]
         # Trafikte kaza yapmamak için kısa gaz, ardından fren.
-        self.swipe(gas, gas, 2000)
-        self.swipe(brake, brake, 1000)
+        self.swipe(gas, gas, 2500)
+        self.swipe(brake, brake, 1200)
         self.screenshot("surus")
         mark = self.log.mark()
         self.key(4)  # geri tuşu: duraklat
         self.log.wait(r"\[ViceTest\] Paused", mark)
         in_car, position = self.saved(mark)
         moved = math.dist(position, VehicleSpawn)
-        # 2 saniye basılı gaz: dokunuş erken iptal edilirse araç bu kadar gidemez.
+        # 2,5 saniye basılı gaz: dokunuş erken iptal edilirse araç bu kadar gidemez.
         if in_car != 1 or moved < 600:
             raise Failure(f"araç ilerlemedi: inCar={in_car} konum={position}")
         self.log.wait(r"MenuButtons pause", mark)
@@ -300,13 +320,8 @@ class Smoke:
         _, before = self.saved(mark)
         shell(f"am force-stop {PACKAGE}")
         time.sleep(3)
-        mark = self.log.mark()
-        self.launch()
-        self.log.wait(r"MainMenuShown hasSave=1", mark, 240)
-        self.log.wait(r"MenuButtons main", mark, 120)
-        time.sleep(6)
+        launched = self.launch_to_menu(1)
         self.screenshot("kayitli-menu")
-        launched = mark
         mark = self.log.mark()
         self.tap(self.points("MenuButtons main")["continue"])
         self.log.wait(r"SessionStarted continue=1", mark)
