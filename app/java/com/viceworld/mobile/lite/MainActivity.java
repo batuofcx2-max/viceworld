@@ -33,6 +33,7 @@ public class MainActivity extends Activity {
     private static final String START_URL = "file:///android_asset/index.html";
     private static final String PREFS = "viceworld";
     private static final String SAVE_KEY = "save.slot1";
+    private static final String SETTINGS_KEY = "settings";
     private static final int MAX_SAVE_CHARS = 64 * 1024;
 
     private WebView web;
@@ -57,6 +58,8 @@ public class MainActivity extends Activity {
         settings.setAllowFileAccess(false);
         settings.setAllowContentAccess(false);
         settings.setSupportZoom(false);
+        // Oyun müziği ve sesleri kodla üretilir; menüde dokunuş beklemeden başlayabilir.
+        settings.setMediaPlaybackRequiresUserGesture(false);
         settings.setTextZoom(100);
 
         view.setOverScrollMode(View.OVER_SCROLL_NEVER);
@@ -188,6 +191,7 @@ public class MainActivity extends Activity {
         super.onResume();
         if (web != null) {
             web.onResume();
+            web.evaluateJavascript("window.ViceGame && window.ViceGame.onHostResume()", null);
         }
     }
 
@@ -218,6 +222,19 @@ public class MainActivity extends Activity {
                 return false;
             }
             return preferences().edit().putString(SAVE_KEY, text).commit();
+        }
+
+        @JavascriptInterface
+        public String loadSettings() {
+            return preferences().getString(SETTINGS_KEY, "");
+        }
+
+        @JavascriptInterface
+        public boolean saveSettings(String text) {
+            if (text == null || text.length() > 1024) {
+                return false;
+            }
+            return preferences().edit().putString(SETTINGS_KEY, text).commit();
         }
 
         @JavascriptInterface

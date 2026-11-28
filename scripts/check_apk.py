@@ -18,7 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PACKAGE = "com.viceworld.mobile.lite"
-ASSETS = ["index.html", "logic.js", "missions.js", "session.js", "render.js", "game.js"]
+ASSETS = ["index.html", "logic.js", "missions.js", "roads.js", "traffic.js", "police.js", "map.js", "audio.js", "session.js", "render.js", "game.js"]
 
 
 class Report:

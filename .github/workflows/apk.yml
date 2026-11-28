@@ -31,7 +31,7 @@ jobs:
         run: |
           mkdir -p ci
           node --version | tee ci/tests.txt
-          node --test tests/logic.test.js tests/session.test.js 2>&1 | tee -a ci/tests.txt
+          node --test tests/logic.test.js tests/session.test.js tests/traffic.test.js tests/police.test.js tests/audio.test.js 2>&1 | tee -a ci/tests.txt
       # Aynı imza anahtarı kullanılırsa yeni sürüm eskisinin üzerine kurulabilir.
       - name: Geliştirme imza anahtarı (önbellek)
         uses: actions/cache@v5
@@ -41,7 +41,7 @@ jobs:
       - name: APK derle
         env:
           VERSION_CODE: ${{ github.run_number }}
-          VERSION_NAME: 0.1.0.${{ github.run_number }}
+          VERSION_NAME: 0.2.0.${{ github.run_number }}
         run: scripts/build_apk.sh 2>&1 | tee ci/build-log.txt
       - name: APK denetimi
         run: python3 scripts/check_apk.py build/ViceWorldMobile-Lite.apk --require-tools --report ci/apk-check.txt
@@ -127,6 +127,8 @@ jobs:
           {
             echo "**Hafif Android sürümü (Unreal Engine sürümü değildir).** Geliştirme imzalı."
             echo
+            echo "Aşama 2: trafik ve yayalar, mini harita ve GPS, polis ve aranma, özgün müzik ve ses efektleri."
+            echo
             echo "Kurulum: aşağıdaki \`ViceWorldMobile-Lite.apk\` dosyasını telefona indirip açın."
             echo
             echo "Otomatik deneme: Android 14 öykünücüsü (x86_64). Gerçek telefonda doğrulama yapılmadı."
@@ -139,7 +141,7 @@ jobs:
           } > notes.md
           gh release create "lite-${GITHUB_RUN_NUMBER}" results/apk/ViceWorldMobile-Lite.apk \
             --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest \
-            --title "Vice World Mobile (hafif) - yapı ${GITHUB_RUN_NUMBER}" --notes-file notes.md
+            --title "Vice World Mobile (hafif) Aşama 2 - yapı ${GITHUB_RUN_NUMBER}" --notes-file notes.md
       # Günlükler ve ekran görüntüleri, geçmiş biriktirmeyen "ci-output" dalına yazılır.
       - name: Çıktıları ci-output dalına yaz
         if: ${{ !cancelled() }}

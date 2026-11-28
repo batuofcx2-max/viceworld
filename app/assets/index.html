@@ -25,6 +25,29 @@
 	#money { position: absolute; color: #67f284; font-weight: 800; line-height: 1.1; }
 	#speed { position: absolute; font-weight: 800; line-height: 1.1; }
 	#toast { left: 50%; transform: translateX(-50%); border: 2px solid rgba(232, 40, 140, .95); padding: .35em 1em; font-weight: 700; text-align: center; width: max-content; max-width: 56%; }
+	#minimap { position: absolute; box-sizing: border-box; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .55); box-shadow: 0 0 0 3px rgba(18, 10, 38, .65); }
+	#m-gps { color: #ff7ac0; font-weight: 700; }
+	#stars { position: absolute; line-height: 1.1; letter-spacing: .04em; }
+	#stars-lit { color: #ffd54a; }
+	#stars-dim { color: rgba(255, 255, 255, .25); }
+	#stars.search #stars-lit { animation: blink .6s steps(2, start) infinite; }
+	@keyframes blink { to { visibility: hidden; } }
+	#meter { position: absolute; left: 50%; transform: translateX(-50%); text-align: center; font-weight: 800; }
+	#meter-bar { height: .55em; margin-top: .2em; border-radius: .3em; background: rgba(18, 10, 38, .75); border: 2px solid rgba(255, 255, 255, .5); overflow: hidden; }
+	#meter-fill { height: 100%; width: 0; background: #ff3355; }
+	#meter.safe #meter-fill { background: #27d877; }
+	#banner { position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%); text-align: center; background: rgba(10, 5, 26, .78); border-radius: 14px; padding: .5em 2em; border: 2px solid rgba(255, 60, 90, .9); }
+	#banner-title { font-size: 2em; font-weight: 900; font-style: italic; color: #ff4f6d; }
+	#banner-detail { font-weight: 700; }
+	#map-screen { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+	#map-view { position: absolute; left: 0; top: 0; width: 100%; height: 100%; touch-action: none; }
+	#map-panel { position: absolute; left: 1em; top: 1em; width: 17%; pointer-events: none; }
+	#map-title { font-weight: 900; font-size: 1.5em; font-style: italic; }
+	#map-info { color: #ff9ed0; font-weight: 700; margin: .5em 0; }
+	#map-legend { color: #c9c6e0; font-size: .85em; line-height: 1.5; }
+	.map-button { position: absolute; right: 1em; width: 15%; padding: .75em 0; font: 800 1.15em system-ui, Roboto, sans-serif; color: #fff; border: 2px solid rgba(255, 255, 255, .35); border-radius: .8em; background: rgba(31, 18, 62, .94); }
+	#b-close { bottom: 1em; background: linear-gradient(92deg, #e32683, #8b2fd6); }
+	#b-clear { bottom: 4.6em; }
 	#menu { display: flex; align-items: center; background: linear-gradient(90deg, rgba(10, 5, 26, .86) 0%, rgba(10, 5, 26, .66) 42%, rgba(10, 5, 26, 0) 70%); }
 	#menu.pause { justify-content: center; background: rgba(10, 5, 26, .66); }
 	#menu .card { display: flex; flex-direction: column; align-items: flex-start; margin-left: calc(var(--u) * 9); max-height: 96%; }
@@ -34,6 +57,8 @@
 	#menu-sub:empty { margin-top: 0; }
 	#menu button { font: 800 calc(var(--u) * 4.3) system-ui, Roboto, sans-serif; color: #fff; width: calc(var(--u) * 66); padding: calc(var(--u) * 2.1) 0; margin-bottom: calc(var(--u) * 1.8); border: 2px solid rgba(255, 255, 255, .28); border-radius: calc(var(--u) * 2.6); background: rgba(31, 18, 62, .88); }
 	#menu button.primary { background: linear-gradient(92deg, #e32683, #8b2fd6); border-color: rgba(255, 255, 255, .5); }
+	#menu .row { display: flex; justify-content: space-between; width: calc(var(--u) * 66); }
+	#menu .row button { width: calc(var(--u) * 32); font-size: calc(var(--u) * 3.5); }
 	#menu button:active { transform: scale(.97); }
 	#menu-note { margin: calc(var(--u) * .4) 0 0; min-height: 1.2em; font-size: calc(var(--u) * 3.7); color: #ffd54a; font-weight: 700; }
 	#menu-help { margin: calc(var(--u) * .8) 0 0; font-size: calc(var(--u) * 3.1); color: #b9b7d2; max-width: calc(var(--u) * 84); }
@@ -49,9 +74,13 @@
 		<div id="stick-base"><span id="stick-hint"></span></div>
 		<div id="stick-knob"></div>
 		<div id="buttons"></div>
-		<div id="mission" class="panel"><div id="m-title"></div><div id="m-objective"></div><div id="m-detail"></div></div>
+		<div id="mission" class="panel"><div id="m-title"></div><div id="m-objective"></div><div id="m-detail"></div><div id="m-gps" hidden></div></div>
+		<canvas id="minimap" width="2" height="2"></canvas>
 		<div id="money"></div>
 		<div id="speed"></div>
+		<div id="stars" hidden><span id="stars-lit"></span><span id="stars-dim"></span></div>
+		<div id="meter" hidden><div id="meter-label"></div><div id="meter-bar"><div id="meter-fill"></div></div></div>
+		<div id="banner" hidden><div id="banner-title"></div><div id="banner-detail"></div></div>
 		<div id="toast" class="panel" hidden></div>
 	</div>
 	<div id="touch" hidden></div>
@@ -62,18 +91,38 @@
 			<button type="button" id="b-continue" data-action="continue">DEVAM ET</button>
 			<button type="button" id="b-new" data-action="new">YENİ OYUN</button>
 			<button type="button" id="b-resume" data-action="resume" class="primary">OYUNA DÖN</button>
+			<button type="button" id="b-map" data-action="map">HARİTA</button>
 			<button type="button" id="b-save" data-action="save">KAYDET</button>
 			<button type="button" id="b-main" data-action="main">KAYDET VE ANA MENÜ</button>
 			<button type="button" id="b-quit" data-action="quit">ÇIKIŞ</button>
+			<div class="row">
+				<button type="button" id="b-music" data-action="music">MÜZİK</button>
+				<button type="button" id="b-sfx" data-action="sfx">SES</button>
+			</div>
 			<p id="menu-note"></p>
 			<p id="menu-help"></p>
 		</div>
 		<p id="menu-version"></p>
 	</div>
+	<div id="map-screen" hidden>
+		<canvas id="map-view" width="2" height="2"></canvas>
+		<div id="map-panel">
+			<div id="map-title">HARİTA</div>
+			<div id="map-info"></div>
+			<div id="map-legend">G: görev · !: hedef<br>P: karakol · E: güvenli ev<br>▲: sen · ◆: GPS hedefi</div>
+		</div>
+		<button type="button" class="map-button" id="b-clear" data-action="clear" hidden>ROTAYI SİL</button>
+		<button type="button" class="map-button" id="b-close" data-action="close">KAPAT</button>
+	</div>
 	<div id="fatal" hidden></div>
 </div>
 <script src="logic.js"></script>
 <script src="missions.js"></script>
+<script src="roads.js"></script>
+<script src="traffic.js"></script>
+<script src="police.js"></script>
+<script src="map.js"></script>
+<script src="audio.js"></script>
 <script src="session.js"></script>
 <script src="render.js"></script>
 <script src="game.js"></script>

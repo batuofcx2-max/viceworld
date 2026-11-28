@@ -211,6 +211,8 @@
 		towerBlue: [0.09, 0.18, 0.36], towerSand: [0.55, 0.36, 0.2], towerWhite: [0.6, 0.55, 0.58], towerPink: [0.55, 0.11, 0.27],
 		glass: [0.012, 0.07, 0.11], roof: [0.1, 0.07, 0.11], palmTrunk: [0.17, 0.085, 0.035], palmLeaf: [0.02, 0.2, 0.045],
 		containerRed: [0.42, 0.04, 0.025], containerTeal: [0.012, 0.23, 0.24], barrier: [0.34, 0.31, 0.34],
+		stationWall: [0.46, 0.47, 0.55], stationBlue: [0.015, 0.07, 0.36], beaconBlue: [0.08, 0.35, 1.0], garageWall: [0.11, 0.17, 0.14],
+		beaconGreen: [0.05, 0.9, 0.35], signalPost: [0.035, 0.035, 0.045],
 	};
 	const NEON = [[1.0, 0.08, 0.45], [0.04, 0.75, 0.95], [1.0, 0.33, 0.04], [0.42, 0.1, 1.0]];
 	const SUN_DIR = normalize([0.42, 0.66, 0.62]);
@@ -266,6 +268,43 @@
 		}
 	}
 
+	// ---------------------------------------------------------------- Trafik ışıkları
+	const LAMP_HEIGHT = { red: 5.07, yellow: 4.75, green: 4.43 };
+	const LAMP_DIM = { red: [0.12, 0.01, 0.01], yellow: [0.13, 0.085, 0.004], green: [0.004, 0.1, 0.035] };
+	const LAMP_LIT = { red: [1.0, 0.03, 0.015, 1], yellow: [1.0, 0.55, 0.0, 1], green: [0.03, 1.0, 0.32, 1] };
+	// Kare lambayı direk başının verilen yüzüne koyar. axis 'x': x boyunca gelen araçlara bakar.
+	function lampFace(builder, x, z, axis, side, y, offset, color, mat) {
+		if (axis === 'x') builder.box(x + side * offset, y, z, 0.012, 0.24, 0.24, color, mat);
+		else builder.box(x, y, z + side * offset, 0.24, 0.24, 0.012, color, mat);
+	}
+	function addSignalPost(solid, shadows, x, z, color) {
+		solid.prism(x, z, 0, 4.2, 0.1, 0.07, 6, color, MAT.plain, false);
+		solid.box(x, 4.75, z, 0.4, 1.08, 0.4, color, MAT.plain);
+		for (const state of ['red', 'yellow', 'green']) {
+			for (const axis of ['x', 'y']) for (const side of [-1, 1]) lampFace(solid, x, z, axis, side, LAMP_HEIGHT[state], 0.203, LAMP_DIM[state], MAT.plain);
+		}
+		addShadow(shadows, [[x - 0.12, z - 0.12], [x + 0.12, z - 0.12], [x + 0.12, z + 0.12], [x - 0.12, z + 0.12]], 5.2);
+	}
+	// Aynı eşlikteki kavşaklar aynı anda aynı rengi yakar: eşlik x yön x renk başına tek ağ yeter.
+	function signalMeshes(gl, Roads) {
+		const posts = Roads.signalPosts();
+		return [0, 1].map((parity) => {
+			const group = {};
+			for (const axis of ['x', 'y']) {
+				group[axis] = {};
+				for (const state of ['red', 'yellow', 'green']) {
+					const b = new MeshBuilder();
+					for (const p of posts) {
+						if ((p.i + p.j) % 2 !== parity) continue;
+						for (const side of [-1, 1]) lampFace(b, p.x * CM, p.y * CM, axis, side, LAMP_HEIGHT[state], 0.212, [1, 1, 1], MAT.emissive);
+					}
+					group[axis][state] = b.build(gl);
+				}
+			}
+			return group;
+		});
+	}
+
 	function buildCity(pieces, City) {
 		const flat = new MeshBuilder();
 		const shadows = new MeshBuilder();
@@ -311,6 +350,13 @@
 				if (sy > 70) solid.box(x, sy + 1.8, z, 0.5, 0.5, 0.5, [1, 0.05, 0.03], MAT.emissive);
 			} else if (p.paint === 'glass') {
 				solid.box(x, y, z, sx, sy, sz, color, MAT.glass);
+			} else if (p.paint.startsWith('beacon')) {
+				solid.box(x, y, z, sx, sy, sz, color, MAT.emissive);
+			} else if (p.paint === 'signalPost') {
+				addSignalPost(solid, shadows, x, z, color);
+			} else if (p.paint === 'stationWall' || p.paint === 'garageWall') {
+				solid.box(x, y, z, sx, sy, sz, color, MAT.plain);
+				addShadow(shadows, corners, y + sy / 2);
 			} else if (p.paint.startsWith('container')) {
 				solid.box(x, y, z, sx, sy, sz, color, MAT.ridged);
 				addShadow(shadows, corners, y + sy / 2);
@@ -411,6 +457,139 @@
 		wheel.box(0, 0, 0, 0.055, 0.4, 0.285, [0.06, 0.06, 0.08]);
 		wheel.wheel(0, 0, 0, 0.06, 0.15, 8, [0.7, 0.5, 0.1], MAT.paint);
 		return { body: body.build(gl), cabin: cabin.build(gl), tail: tail.build(gl), wheel: wheel.build(gl) };
+	}
+
+	// ---------------------------------------------------------------- Trafik ve polis araçları
+	const TRAFFIC_COLORS = [
+		[0.72, 0.72, 0.74, 1], [0.03, 0.03, 0.036, 1], [0.27, 0.3, 0.35, 1], [0.015, 0.08, 0.42, 1],
+		[0.62, 0.08, 0.015, 1], [0.0, 0.25, 0.23, 1], [0.82, 0.48, 0.02, 1], [0.17, 0.035, 0.33, 1],
+	];
+	const GLASS = [0.025, 0.045, 0.075];
+	// Gövde profilleri (x: ön +, y: yukarı). paint: boyalı parçalar, glass: camlar.
+	const MODELS = [
+		{ // sedan
+			body: [[-2.3, 0.36], [2.3, 0.36], [2.3, 0.72], [2.05, 0.86], [1.05, 0.93], [-1.55, 0.95], [-2.25, 0.9], [-2.3, 0.75]], width: 0.95,
+			glass: [[-1.4, 0.93], [1.05, 0.91], [0.45, 1.45], [-0.8, 1.47]], glassWidth: 0.84,
+			roof: [[-0.92, 1.43], [0.5, 1.41], [0.4, 1.5], [-0.8, 1.52]], pillars: [-0.2],
+		},
+		{ // yüksek arkalı küçük araç
+			body: [[-2.2, 0.36], [2.25, 0.36], [2.25, 0.75], [1.95, 0.9], [1.15, 0.98], [-2.2, 1.02]], width: 0.93,
+			glass: [[-2.14, 1.0], [1.15, 0.96], [0.5, 1.54], [-1.95, 1.58]], glassWidth: 0.82,
+			roof: [[-2.02, 1.53], [0.56, 1.5], [0.44, 1.61], [-1.96, 1.65]], pillars: [-1.35, -0.3],
+		},
+		{ // kapalı kasa minibüs
+			body: [[-2.3, 0.4], [2.3, 0.4], [2.3, 0.85], [2.12, 1.07], [-2.3, 1.1]], width: 0.97,
+			cargo: [[-2.3, 1.08], [0.66, 1.08], [0.66, 2.04], [-2.3, 2.04]],
+			glass: [[0.66, 1.07], [2.08, 1.05], [1.55, 1.7], [0.66, 1.72]], glassWidth: 0.9,
+			roof: [[0.66, 1.68], [1.58, 1.66], [1.48, 1.77], [0.66, 1.79]], pillars: [],
+		},
+	];
+
+	function addUnderside(builder) {
+		for (const side of [-1, 1]) {
+			builder.box(0, 0.4, side * 0.955, 2.2, 0.12, 0.05, DARK);
+			builder.box(2.3, 0.66, side * 0.62, 0.04, 0.09, 0.4, [1.0, 0.92, 0.65], MAT.emissive);
+			for (const axle of [-1.45, 1.45]) {
+				builder.wheel(axle, 0.43, side * 0.93, 0.42, 0.03, 10, DARK);
+				builder.wheel(axle, 0.36, side * 0.9, 0.36, 0.11, 10, DARK);
+				builder.wheel(axle, 0.36, side * 0.915, 0.21, 0.105, 8, [0.42, 0.43, 0.48], MAT.paint);
+			}
+		}
+		builder.box(2.3, 0.48, 0, 0.05, 0.13, 1.0, DARK);
+		builder.box(2.22, 0.37, 0, 0.22, 0.09, 1.85, DARK);
+		builder.box(-2.22, 0.39, 0, 0.22, 0.11, 1.85, DARK);
+	}
+
+	function tailLamps(gl) {
+		const tail = new MeshBuilder();
+		for (const side of [-1, 1]) tail.box(-2.315, 0.76, side * 0.66, 0.03, 0.12, 0.34, [0.75, 0.01, 0.01], MAT.emissive);
+		return tail.build(gl);
+	}
+
+	function trafficMeshes(gl) {
+		const models = MODELS.map((model) => {
+			// Boyalı parçalar beyaz üretilir; renk çizimde verilir.
+			const paint = new MeshBuilder();
+			const white = [1, 1, 1];
+			paint.extrude(model.body, -model.width, model.width, white, MAT.paint);
+			if (model.cargo) paint.extrude(model.cargo, -0.96, 0.96, white, MAT.paint);
+			paint.extrude(model.roof, -model.glassWidth - 0.015, model.glassWidth + 0.015, white, MAT.paint);
+			for (const x of model.pillars) for (const side of [-1, 1]) paint.box(x, 1.22, side * model.glassWidth, 0.1, 0.52, 0.025, white, MAT.paint);
+			const detail = new MeshBuilder();
+			detail.extrude(model.glass, -model.glassWidth, model.glassWidth, GLASS, MAT.glass);
+			addUnderside(detail);
+			return { paint: paint.build(gl), detail: detail.build(gl) };
+		});
+		return { models, tail: tailLamps(gl) };
+	}
+
+	function policeMeshes(gl) {
+		const sedan = MODELS[0];
+		const black = [0.012, 0.014, 0.022];
+		const white = [0.74, 0.75, 0.78];
+		const body = new MeshBuilder();
+		body.extrude(sedan.body, -sedan.width, sedan.width, black, MAT.paint);
+		body.extrude(sedan.roof, -sedan.glassWidth - 0.015, sedan.glassWidth + 0.015, white, MAT.paint);
+		for (const side of [-1, 1]) {
+			body.box(-0.2, 0.7, side * 0.956, 1.9, 0.42, 0.012, white, MAT.paint);
+			body.box(-0.1, 0.56, side * 0.962, 3.9, 0.06, 0.008, [0.03, 0.18, 0.85]);
+			body.box(-0.2, 1.22, side * sedan.glassWidth, 0.1, 0.5, 0.025, black, MAT.paint);
+		}
+		body.extrude(sedan.glass, -sedan.glassWidth, sedan.glassWidth, GLASS, MAT.glass);
+		addUnderside(body);
+		body.box(2.37, 0.55, 0, 0.06, 0.34, 1.15, DARK);
+		body.box(-0.2, 1.545, 0, 0.36, 0.06, 1.3, DARK);
+		const red = new MeshBuilder();
+		red.box(-0.2, 1.63, -0.37, 0.3, 0.12, 0.5, [1.0, 0.03, 0.015], MAT.emissive);
+		const blue = new MeshBuilder();
+		blue.box(-0.2, 1.63, 0.37, 0.3, 0.12, 0.5, [0.03, 0.2, 1.0], MAT.emissive);
+		return { body: body.build(gl), red: red.build(gl), blue: blue.build(gl), tail: tailLamps(gl) };
+	}
+
+	// ---------------------------------------------------------------- Yayalar
+	const PED_STYLES = [
+		{ shirt: [0.72, 0.71, 0.68], pants: [0.04, 0.09, 0.26], skin: [0.5, 0.26, 0.16], hair: [0.02, 0.012, 0.01], shoe: [0.07, 0.06, 0.06] },
+		{ shirt: [0.75, 0.2, 0.02], pants: [0.03, 0.03, 0.04], skin: [0.19, 0.085, 0.045], hair: [0.008, 0.006, 0.006], shoe: [0.5, 0.5, 0.5] },
+		{ shirt: [0.2, 0.05, 0.4], pants: [0.42, 0.3, 0.17], skin: [0.7, 0.42, 0.29], hair: [0.12, 0.05, 0.018], shoe: [0.2, 0.1, 0.05], long: true },
+		{ shirt: [0.025, 0.28, 0.09], pants: [0.13, 0.13, 0.15], skin: [0.4, 0.19, 0.1], hair: [0.36, 0.35, 0.34], shoe: [0.05, 0.05, 0.05] },
+		{ shirt: [0.85, 0.2, 0.42], pants: [0.66, 0.64, 0.6], skin: [0.74, 0.47, 0.33], hair: [0.68, 0.45, 0.11], shoe: [0.55, 0.1, 0.2], long: true },
+		{ shirt: [0.02, 0.05, 0.2], pants: [0.27, 0.21, 0.085], skin: [0.27, 0.125, 0.065], hair: [0.015, 0.01, 0.01], shoe: [0.3, 0.15, 0.06] },
+	];
+
+	function pedMeshes(gl) {
+		return PED_STYLES.map((style) => {
+			const torso = (b) => {
+				b.box(0, 0.93, 0, 0.22, 0.17, 0.34, style.pants);
+				b.box(0, 1.23, 0, 0.23, 0.44, 0.4, style.shirt);
+				b.box(0, 1.49, 0, 0.09, 0.09, 0.1, style.skin);
+				b.prism(0, 0, 1.53, 1.78, 0.115, 0.12, 6, style.skin);
+				b.prism(-0.01, 0, 1.72, 1.84, 0.135, 0.095, 6, style.hair);
+				if (style.long) b.box(-0.1, 1.6, 0, 0.07, 0.3, 0.25, style.hair);
+			};
+			const legShape = (b, x, y, z) => {
+				b.box(x, y - 0.24, z, 0.16, 0.5, 0.15, style.pants);
+				b.box(x, y - 0.66, z, 0.13, 0.4, 0.13, style.pants);
+				b.box(x + 0.05, y - 0.885, z, 0.26, 0.08, 0.14, style.shoe);
+			};
+			const armShape = (b, x, y, z) => {
+				b.box(x, y - 0.14, z, 0.12, 0.3, 0.11, style.shirt);
+				b.box(x, y - 0.45, z, 0.08, 0.34, 0.08, style.skin);
+			};
+			const body = new MeshBuilder();
+			torso(body);
+			const leg = new MeshBuilder();
+			legShape(leg, 0, 0, 0);
+			const arm = new MeshBuilder();
+			armShape(arm, 0, 0, 0);
+			// Uzaktaki ve yerdeki yayalar tek parça çizilir.
+			const still = new MeshBuilder();
+			torso(still);
+			for (const side of [-1, 1]) {
+				legShape(still, 0, 0.925, side * 0.1);
+				armShape(still, 0, 1.43, side * 0.265);
+			}
+			return { body: body.build(gl), leg: leg.build(gl), arm: arm.build(gl), still: still.build(gl) };
+		});
 	}
 
 	function effectMeshes(gl) {
@@ -627,10 +806,11 @@ void main() {
 	}
 
 	class Renderer {
-		constructor(canvas, pieces, City) {
+		constructor(canvas, pieces, City, Roads) {
 			this.canvas = canvas;
 			this.pieces = pieces;
 			this.City = City;
+			this.roads = Roads;
 			const options = { alpha: false, antialias: true, depth: true, stencil: true, powerPreference: 'high-performance' };
 			this.gl = canvas.getContext('webgl', options) || canvas.getContext('experimental-webgl', options);
 			if (!this.gl) throw new Error('Bu cihazda WebGL açılamadı.');
@@ -656,6 +836,10 @@ void main() {
 			this.hero = heroMeshes(gl);
 			this.car = carMeshes(gl);
 			this.effects = effectMeshes(gl);
+			this.signals = signalMeshes(gl, this.roads);
+			this.traffic = trafficMeshes(gl);
+			this.police = policeMeshes(gl);
+			this.walkers = pedMeshes(gl);
 		}
 
 		resize(cssWidth, cssHeight, scale) {
@@ -727,7 +911,74 @@ void main() {
 			}
 		}
 
-		// scene: { view, time, hero|null, car|null, braking, insideCar, markers }
+		// Kameranın önünde ve menzil içinde mi? (x,y oyun birimi)
+		seen(view, x, y, range) {
+			const dx = x - view.eye.x;
+			const dy = y - view.eye.y;
+			const distance = Math.hypot(dx, dy);
+			if (distance > range) return false;
+			if (distance < 900) return true;
+			const flat = Math.hypot(view.forward.x, view.forward.y) || 1;
+			return (dx * view.forward.x + dy * view.forward.y) / (distance * flat) > 0.42;
+		}
+
+		drawSignals(time) {
+			const R = this.roads;
+			[[1, 1], [1, 0]].forEach(([i, j]) => {
+				const group = this.signals[(i + j) % 2];
+				for (const axis of ['x', 'y']) {
+					const state = R.lightState(i, j, axis, time);
+					this.drawMesh(group[axis][state], null, LAMP_LIT[state]);
+				}
+			});
+		}
+
+		drawTrafficCar(car) {
+			const root = this.carRoot(car);
+			const model = this.traffic.models[car.model % this.traffic.models.length];
+			this.drawMesh(model.paint, root, TRAFFIC_COLORS[car.color % TRAFFIC_COLORS.length]);
+			this.drawMesh(model.detail, root);
+			const bright = car.braking || car.mode !== 'drive' ? 2.2 : 0.55;
+			this.drawMesh(this.traffic.tail, root, [bright, bright, bright, 1]);
+		}
+
+		drawPoliceCar(unit, time) {
+			const root = this.carRoot(unit.car);
+			this.drawMesh(this.police.body, root);
+			this.drawMesh(this.police.tail, root, [0.8, 0.8, 0.8, 1]);
+			const active = unit.mode !== 'leave';
+			const phase = Math.floor(time * 5 + unit.id) % 2;
+			const red = active ? (phase ? 1.5 : 0.2) : 0.3;
+			const blue = active ? (phase ? 0.2 : 1.5) : 0.3;
+			this.drawMesh(this.police.red, root, [red, red, red, 1]);
+			this.drawMesh(this.police.blue, root, [blue, blue, blue, 1]);
+		}
+
+		drawPed(ped, time, detail) {
+			const mesh = this.walkers[ped.variant % this.walkers.length];
+			const size = 0.94 + (ped.id % 7) * 0.017;
+			const root = Mat.chain(Mat.translate(ped.x * CM, 0, ped.y * CM), Mat.rotateY(-toRad(ped.yaw)), Mat.scale(size, size, size));
+			if (ped.state === 'down') {
+				this.drawMesh(mesh.still, Mat.chain(root, Mat.translate(0.9, 0.16, 0), Mat.rotateZ(Math.PI / 2)));
+				return;
+			}
+			if (!detail) {
+				this.drawMesh(mesh.still, root);
+				return;
+			}
+			const speed = Math.hypot(ped.vx, ped.vy);
+			const amplitude = Math.min(speed / 240, 1.2);
+			const phase = (ped.stride / 190) * Math.PI * 2;
+			const swing = amplitude < 0.05 ? Math.sin(time * 1.4 + ped.id) * 0.03 : Math.sin(phase) * 0.55 * amplitude;
+			const upper = Mat.chain(root, Mat.translate(0, amplitude < 0.05 ? 0 : Math.abs(Math.sin(phase)) * 0.035, 0));
+			this.drawMesh(mesh.body, upper);
+			[-1, 1].forEach((side) => {
+				this.drawMesh(mesh.leg, Mat.chain(root, Mat.translate(0, 0.925, side * 0.1), Mat.rotateZ(side * (amplitude < 0.05 ? 0 : swing))));
+				this.drawMesh(mesh.arm, Mat.chain(upper, Mat.translate(0, 1.43, side * 0.265), Mat.rotateZ(-side * swing * 0.8), Mat.rotateX(-side * 0.07)));
+			});
+		}
+
+		// scene: { view, time, signalTime, hero|null, car|null, braking, insideCar, markers, civils, police, peds }
 		draw(scene) {
 			const gl = this.gl;
 			if (gl.isContextLost()) return;
@@ -778,6 +1029,16 @@ void main() {
 				this.drawMesh(this.effects.blob, Mat.chain(Mat.translate(scene.hero.x * CM, 0, scene.hero.y * CM), Mat.scale(size, 1, size)), [1, 1, 1, 0.5]);
 			}
 			if (scene.car) this.drawMesh(this.effects.blob, Mat.chain(this.carRoot(scene.car), Mat.scale(2.65, 1, 1.35)), [1, 1, 1, 0.55]);
+			const civils = (scene.civils || []).filter((c) => this.seen(view, c.x, c.y, 17000));
+			const police = (scene.police || []).filter((u) => this.seen(view, u.car.x, u.car.y, 20000));
+			const peds = (scene.peds || []).filter((p) => this.seen(view, p.x, p.y, 10000));
+			for (const body of civils.concat(police.map((u) => u.car))) {
+				this.drawMesh(this.effects.blob, Mat.chain(this.carRoot(body), Mat.scale(2.65, 1, 1.35)), [1, 1, 1, 0.55]);
+			}
+			for (const ped of peds) {
+				const size = ped.state === 'down' ? 0.75 : 0.34;
+				this.drawMesh(this.effects.blob, Mat.chain(Mat.translate(ped.x * CM, 0, ped.y * CM), Mat.scale(size, 1, size)), [1, 1, 1, 0.45]);
+			}
 			gl.disable(gl.STENCIL_TEST);
 			gl.disable(gl.BLEND);
 
@@ -785,18 +1046,30 @@ void main() {
 			gl.depthFunc(gl.LEQUAL);
 			gl.depthMask(true);
 			this.drawMesh(this.city.solid);
+			this.drawSignals(scene.signalTime !== undefined ? scene.signalTime : time);
 			if (scene.car) this.drawCar(scene.car, scene.braking, scene.insideCar);
 			if (scene.hero) this.drawHero(scene.hero, time);
+			for (const car of civils) this.drawTrafficCar(car);
+			for (const unit of police) this.drawPoliceCar(unit, time);
+			for (const ped of peds) this.drawPed(ped, time, Math.hypot(ped.x - view.eye.x, ped.y - view.eye.y) < 4000);
+			this.drawn = { civils: civils.length, police: police.length, peds: peds.length };
 
 			gl.enable(gl.BLEND);
 			gl.depthMask(false);
+			// Takipteki polis araçlarının yola vuran ışığı.
+			for (const unit of police) {
+				if (unit.mode === 'leave') continue;
+				const color = Math.floor(time * 5 + unit.id) % 2 ? [1.0, 0.03, 0.02, 0.16] : [0.03, 0.2, 1.0, 0.18];
+				this.drawMesh(this.effects.fill, Mat.chain(Mat.translate(unit.car.x * CM, 0.02, unit.car.y * CM), Mat.scale(4.6, 1, 4.6)), color);
+			}
 			for (const marker of scene.markers || []) this.drawMarker(marker, time);
 			gl.depthMask(true);
 			gl.disable(gl.BLEND);
 		}
 
 		drawMarker(marker, time) {
-			const color = marker.kind === 'start' ? [1.0, 0.55, 0.015] : [0.0, 0.72, 0.9];
+			const colors = { start: [1.0, 0.55, 0.015], waypoint: [1.0, 0.08, 0.55], safe: [0.03, 0.9, 0.35] };
+			const color = colors[marker.kind] || [0.0, 0.72, 0.9];
 			const x = marker.x * CM;
 			const z = marker.y * CM;
 			if (marker.kind === 'vehicle') {

@@ -307,6 +307,183 @@ async function open(browser, options = {}) {
 			await sharp.context.close();
 		});
 
+		// ---------------------------------------------------------------- Aşama 2
+		const city = await open(browser);
+		let pad;
+		await step('yeni oyunda trafik ve yayalar oluşur ve ekranda çizilir', async () => {
+			await city.waitLog(/MainMenuShown/);
+			const menu = await city.points(/MenuButtons main/);
+			assert.ok(menu.music && menu.sfx, 'ses düğmeleri');
+			await city.touch.tap(menu.new.x, menu.new.y);
+			await city.waitLog(/SessionStarted continue=0/);
+			pad = await city.points(/Controls stick=/);
+			await city.waitLog(/Npc cars=1\d peds=2\d police=0 level=2/);
+			// Kavşak kenarına konulup çevre çizdirilir.
+			await city.page.evaluate(() => {
+				const s = window.ViceGame.session;
+				Object.assign(s.hero, { x: -950, y: -8350 });
+				Object.assign(s.camera, { x: -950, y: -8350, yaw: 50, pitch: -8 });
+				s.traffic.populate(s.trafficContext());
+			});
+			await city.page.waitForFunction(() => {
+				const d = window.ViceGame.drawn();
+				return d && d.civils > 0 && d.peds > 0;
+			}, null, { timeout: 60000 });
+			const before = await city.page.evaluate(() => window.ViceGame.session.traffic.cars.map((c) => [c.id, c.x, c.y]));
+			await city.page.waitForTimeout(3000);
+			const moved = await city.page.evaluate((old) => window.ViceGame.session.traffic.cars.filter((c) => old.some(([id, x, y]) => id === c.id && Math.hypot(c.x - x, c.y - y) > 200)).length, before);
+			assert.ok(moved >= 3, `hareket eden araç ${moved}`);
+			await city.page.screenshot({ path: path.join(shots, '10-trafik.png') });
+		});
+
+		await step('mini haritaya dokunmak haritayı açar; haritada hedef koyulur ve GPS rotası görünür', async () => {
+			const from = city.logs.length;
+			await city.touch.tap(pad.map.x, pad.map.y);
+			await city.waitLog(/MapOpened/, 20000, from);
+			const line = await city.waitLog(/MapButtons .*city=/, 20000, from);
+			const ratio = await city.page.evaluate(() => window.devicePixelRatio);
+			const [left, top, right, bottom] = line.match(/city=(\d+),(\d+);(\d+),(\d+)/).slice(1).map((v) => v / ratio);
+			assert.ok(right - left > 250 && Math.abs((right - left) - (bottom - top)) < 3, line);
+			const edge = await city.page.evaluate(() => window.ViceMap.Edge);
+			const at = (x, y) => [left + ((x + edge) / (edge * 2)) * (right - left), top + ((y + edge) / (edge * 2)) * (bottom - top)];
+			await city.touch.tap(...at(14800, 7400));
+			await city.waitLog(/Waypoint x=\d+ y=\d+/, 20000, from);
+			const waypoint = await city.page.evaluate(() => window.ViceGame.session.waypoint);
+			assert.ok(Math.hypot(waypoint.x - 14800, waypoint.y - 7400) < 900, JSON.stringify(waypoint));
+			await city.page.waitForTimeout(600);
+			await city.page.screenshot({ path: path.join(shots, '11-harita.png') });
+			const buttons = await city.points(/MapButtons .*clear=/, from);
+			await city.touch.tap(buttons.close.x, buttons.close.y);
+			await city.waitLog(/MapClosed/, 20000, from);
+			assert.strictEqual((await city.state()).flow, 'playing');
+			await city.page.waitForFunction(() => /^GPS hedefi: .*(m|km)/.test(document.getElementById('m-gps').textContent), null, { timeout: 20000 });
+			await city.page.waitForTimeout(600);
+			await city.page.screenshot({ path: path.join(shots, '12-gps.png') });
+		});
+
+		await step('duraklatma menüsünden harita açılır, ROTAYI SİL hedefi siler, geri tuşu kapatır', async () => {
+			let from = city.logs.length;
+			await city.touch.tap(pad.pause.x, pad.pause.y);
+			const menu = await city.points(/MenuButtons pause/, from);
+			from = city.logs.length;
+			await city.touch.tap(menu.map.x, menu.map.y);
+			const buttons = await city.points(/MapButtons .*clear=/, from);
+			await city.touch.tap(buttons.clear.x, buttons.clear.y);
+			await city.waitLog(/WaypointCleared/, 20000, from);
+			assert.strictEqual(await city.page.evaluate(() => window.ViceGame.session.waypoint), null);
+			assert.strictEqual(await city.page.evaluate(() => window.ViceGame.onBack()), true);
+			assert.strictEqual((await city.state()).flow, 'paused');
+			await city.page.evaluate(() => window.ViceGame.onBack());
+			assert.strictEqual((await city.state()).flow, 'playing');
+		});
+
+		await step('aranma: yıldız görünür, polis gelir, yakalanınca ceza kesilip karakola dönülür', async () => {
+			const from = city.logs.length;
+			await city.page.evaluate(() => {
+				const s = window.ViceGame.session;
+				s.money = 500;
+				s.police.crime('ped', s.hero);
+			});
+			await city.waitLog(/Wanted level=1/, 20000, from);
+			await city.page.waitForSelector('#stars', { state: 'visible' });
+			assert.strictEqual(await city.page.textContent('#stars-lit'), '★');
+			await city.page.waitForFunction(() => window.ViceGame.session.police.cars.length > 0, null, { timeout: 60000 });
+			await city.page.waitForSelector('#meter', { state: 'visible', timeout: 90000 });
+			await city.page.screenshot({ path: path.join(shots, '13-polis.png') });
+			await city.waitLog(/Arrested level=1 fine=250 money=250/, 90000, from);
+			await city.page.waitForSelector('#banner', { state: 'visible' });
+			assert.match(await city.page.textContent('#banner-detail'), /\$ 250/);
+			const hero = (await city.state()).hero;
+			assert.ok(Math.hypot(hero.x - 9725, hero.y + 8300) < 300, `${hero.x},${hero.y}`);
+			await city.page.waitForTimeout(500);
+			await city.page.screenshot({ path: path.join(shots, '14-yakalandi.png') });
+			await city.page.waitForSelector('#stars', { state: 'hidden' });
+		});
+
+		await step('ses: dokunuştan sonra çalar; MÜZİK ve SES kapatılınca susar, ayar kalıcıdır', async () => {
+			await city.waitLog(/Audio state=running/);
+			await city.waitLog(/Audio level=0\.\d+/);
+			const loudest = () => city.page.evaluate(async () => {
+				let max = 0;
+				for (let i = 0; i < 20; i++) {
+					max = Math.max(max, window.ViceGame.sound().level());
+					await new Promise((r) => setTimeout(r, 60));
+				}
+				return max;
+			});
+			assert.ok((await loudest()) > 0.01, 'oyunda ses duyulmalı');
+			let from = city.logs.length;
+			await city.touch.tap(pad.pause.x, pad.pause.y);
+			const menu = await city.points(/MenuButtons pause/, from);
+			await city.touch.tap(menu.music.x, menu.music.y);
+			await city.touch.tap(menu.sfx.x, menu.sfx.y);
+			await city.waitLog(/Settings music=0 sfx=0/, 20000, from);
+			assert.strictEqual(await city.page.textContent('#b-music'), 'MÜZİK: KAPALI');
+			assert.strictEqual(await city.page.textContent('#b-sfx'), 'SES: KAPALI');
+			await city.page.waitForTimeout(1500);
+			assert.ok((await loudest()) < 0.001, 'kapalıyken sessiz olmalı');
+			await city.page.screenshot({ path: path.join(shots, '15-ses-kapali.png') });
+			from = city.logs.length;
+			await city.page.reload();
+			await city.waitLog(/MainMenuShown/, 20000, from);
+			assert.strictEqual(await city.page.textContent('#b-music'), 'MÜZİK: KAPALI');
+			const main = await city.points(/MenuButtons main/, from);
+			await city.touch.tap(main.music.x, main.music.y);
+			await city.touch.tap(main.sfx.x, main.sfx.y);
+			assert.strictEqual(await city.page.textContent('#b-sfx'), 'SES: AÇIK');
+			await city.page.evaluate(() => window.ViceGame.onHostPause());
+			await city.page.waitForFunction(() => window.ViceGame.sound().ctx.state === 'suspended', null, { timeout: 10000 });
+			await city.page.evaluate(() => window.ViceGame.onHostResume());
+			await city.page.waitForFunction(() => window.ViceGame.sound().ctx.state === 'running', null, { timeout: 10000 });
+		});
+
+		await step('ses motoru: her efekt ve müzik duyulur, en yoğun anda bile kırpılma yok', async () => {
+			const results = await city.page.evaluate(async () => {
+				const render = async (seconds, settings, setup) => {
+					const ctx = new OfflineAudioContext(1, 44100 * seconds, 44100);
+					setup(new window.ViceAudio.SoundEngine(ctx, settings));
+					const data = (await ctx.startRendering()).getChannelData(0);
+					let peak = 0;
+					let sum = 0;
+					for (const v of data) {
+						peak = Math.max(peak, Math.abs(v));
+						sum += v * v;
+					}
+					return { peak, rms: Math.sqrt(sum / data.length) };
+				};
+				const on = { music: true, sfx: true };
+				const out = {};
+				for (const type of ['collision', 'horn', 'pedHit', 'pedScared', 'jump', 'step', 'door', 'missionStart', 'objective', 'missionComplete', 'missionFailed', 'wanted', 'escaped', 'arrest', 'roadblock', 'click']) {
+					out[type] = await render(1.5, on, (e) => e.play({ type, impact: 1500, distance: 0, speed: 500 }, 0.05));
+				}
+				for (const mode of ['menu', 'cruise', 'chase']) out['music:' + mode] = await render(11, on, (e) => e.schedule(mode, 11));
+				const everything = (e) => {
+					e.update({ engine: { frequency: 150, gain: 0.22, tone: 1600 }, skid: 1, siren: 1, music: 'chase', duck: 1 });
+					e.schedule('chase', 4);
+					for (let t = 0.2; t < 3.6; t += 0.4) {
+						e.play({ type: 'collision', impact: 3000, distance: 0 }, t);
+						e.play({ type: 'horn', distance: 0 }, t + 0.1);
+					}
+				};
+				out.everything = await render(4, on, everything);
+				out.muted = await render(4, { music: false, sfx: false }, everything);
+				return out;
+			});
+			const lines = [];
+			for (const [name, { peak, rms }] of Object.entries(results)) {
+				lines.push(`${name} tepe=${peak.toFixed(3)} rms=${rms.toFixed(4)}`);
+				if (name === 'muted') assert.ok(peak < 1e-4, `sessiz değil: ${peak}`);
+				else {
+					assert.ok(peak > 0.02 && peak <= 1, `${name}: tepe ${peak}`);
+					if (name.startsWith('music')) assert.ok(rms > 0.01, `${name}: rms ${rms}`);
+				}
+			}
+			console.log('   ' + lines.join('\n   '));
+			assert.deepStrictEqual(city.errors, []);
+			assert.ok(!city.logs.some((line) => /ScriptError|AudioError|SettingsError/.test(line)));
+		});
+		await city.context.close();
+
 		console.log(`\nSONUC: ${passed} adım geçti`);
 	} finally {
 		await browser.close();

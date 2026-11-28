@@ -2,8 +2,10 @@
 (function () {
 	'use strict';
 	const L = window.ViceLogic;
-	const Version = '0.1.0';
+	const Version = '0.2.0';
+	const MiniPeriod = 50; // mini harita yenileme aralığı (ms)
 	const SaveKey = 'viceworld.save.slot1';
+	const SettingsKey = 'viceworld.settings';
 	const MaxPixelRatio = 1.75;
 
 	const $ = (id) => document.getElementById(id);
@@ -13,6 +15,9 @@
 	const touch = $('touch');
 	const menu = $('menu');
 	const fatal = $('fatal');
+	const mapScreen = $('map-screen');
+	const mapCanvas = $('map-view');
+	const miniCanvas = $('minimap');
 	const log = (message) => console.log('[ViceTest] ' + message);
 
 	let failed = false;
@@ -48,11 +53,72 @@
 			},
 		};
 
+	// ---------------------------------------------------------------- Ses
+	function loadSettings() {
+		let saved = null;
+		try {
+			saved = JSON.parse((native && native.loadSettings ? native.loadSettings() : window.localStorage.getItem(SettingsKey)) || 'null');
+		} catch (error) {
+			saved = null;
+		}
+		return { music: !saved || saved.music !== false, sfx: !saved || saved.sfx !== false };
+	}
+	function saveSettings() {
+		try {
+			const text = JSON.stringify(settings);
+			if (native && native.saveSettings) native.saveSettings(text);
+			else window.localStorage.setItem(SettingsKey, text);
+		} catch (error) {
+			log('SettingsError ' + error.message);
+		}
+	}
+	const settings = loadSettings();
+
+	let sound = null;
+	let soundAllowed = true; // uygulama arka plandayken false
+	let soundHeard = false;
+	let soundState = '';
+	// Ses motoru kurulur ve başlatılır. Tarayıcılar ilk dokunuştan önce sesi başlatmayabilir.
+	function wakeSound() {
+		if (!soundAllowed) return;
+		const Context = window.AudioContext || window.webkitAudioContext;
+		if (!Context) return;
+		try {
+			if (!sound) sound = new window.ViceAudio.SoundEngine(new Context(), settings);
+			if (sound.ctx.state !== 'running') sound.ctx.resume();
+		} catch (error) {
+			log('AudioError ' + error.message);
+		}
+	}
+	function sleepSound() {
+		if (sound && sound.ctx.state === 'running') sound.ctx.suspend();
+	}
+	function playSounds() {
+		const events = session.events.splice(0);
+		if (!sound) return;
+		if (sound.ctx.state !== soundState) {
+			soundState = sound.ctx.state;
+			log(`Audio state=${soundState} music=${settings.music ? 1 : 0} sfx=${settings.sfx ? 1 : 0}`);
+		}
+		if (soundState !== 'running') return;
+		sound.update(window.ViceAudio.direct(session.audioState()));
+		for (const event of events) sound.play(event);
+		if (!soundHeard) {
+			const level = sound.level();
+			if (level > 0.004) {
+				soundHeard = true;
+				log(`Audio level=${level.toFixed(3)}`);
+			}
+		}
+	}
+	window.addEventListener('pointerdown', wakeSound, true);
+	window.addEventListener('keydown', wakeSound, true);
+
 	let session;
 	let renderer;
 	try {
 		session = new window.ViceSession.GameSession({ missions: window.ViceMissions, storage, log });
-		renderer = new window.ViceRender.Renderer(canvas, session.pieces, L.City);
+		renderer = new window.ViceRender.Renderer(canvas, session.pieces, L.City, window.ViceRoads);
 	} catch (error) {
 		log('ScriptError ' + error.message);
 		showFatal(error.message);
@@ -81,6 +147,7 @@
 		session.router.setScreen(screen.width, screen.height);
 		session.router.releaseAll();
 		renderer.resize(screen.width, screen.height, Math.min(window.devicePixelRatio || 1, MaxPixelRatio) * quality);
+		mapDirty = true;
 		reportPending = true;
 	}
 
@@ -97,8 +164,14 @@
 
 	function reportLayout() {
 		if (!reportPending) return;
+		if (shown === 'map' && !mapView) return;
 		reportPending = false;
-		if (shown === 'playing') {
+		if (shown === 'map') {
+			const view = mapView;
+			const topLeft = view.points(view.left, view.top);
+			const bottomRight = view.points(view.left + view.size, view.top + view.size);
+			log(`MapButtons ${buttonList(mapScreen)} city=${topLeft};${bottomRight}`);
+		} else if (shown === 'playing') {
 			const router = session.router;
 			const stick = { x: 260 * router.scale, y: router.height - 250 * router.scale };
 			const parts = L.buttonNames.map((name) => {
@@ -107,15 +180,19 @@
 			});
 			log(`Controls stick=${devicePoint(stick.x, stick.y)} radius=${Math.round(router.stickRadius * (window.devicePixelRatio || 1))} ${parts.join(' ')}`);
 		} else if (shown) {
-			const ratio = window.devicePixelRatio || 1;
-			const parts = Array.from(menu.querySelectorAll('button'))
-				.filter((button) => !button.hidden)
-				.map((button) => {
-					const r = button.getBoundingClientRect();
-					return `${button.dataset.action}=${Math.round((r.left + r.width / 2) * ratio)},${Math.round((r.top + r.height / 2) * ratio)}`;
-				});
-			log(`MenuButtons ${shown} ${parts.join(' ')}`);
+			log(`MenuButtons ${shown} ${buttonList(menu)}`);
 		}
+	}
+
+	function buttonList(container) {
+		const ratio = window.devicePixelRatio || 1;
+		return Array.from(container.querySelectorAll('button'))
+			.filter((button) => !button.hidden)
+			.map((button) => {
+				const r = button.getBoundingClientRect();
+				return `${button.dataset.action}=${Math.round((r.left + r.width / 2) * ratio)},${Math.round((r.top + r.height / 2) * ratio)}`;
+			})
+			.join(' ');
 	}
 
 	// ---------------------------------------------------------------- Dokunma
@@ -147,6 +224,11 @@
 			}
 			return;
 		}
+		if (session.flow === 'map' && event.code === 'KeyM' && !event.repeat) {
+			session.closeMap();
+			syncMenu();
+			return;
+		}
 		if (session.flow !== 'playing') return;
 		session.keyDown(event.code);
 		if (event.code === 'Space') event.preventDefault();
@@ -157,6 +239,7 @@
 	const captions = { pause: 'II', jump: 'ZIPLA', sprint: 'KOŞ', interact: 'ETKİLEŞİM', gas: 'GAZ', brake: 'FREN', handbrake: 'EL FR.', camera: 'KAMERA', exit: 'İN' };
 	const buttons = {};
 	for (const name of L.buttonNames) {
+		if (name === 'map') continue; // dokunma alanı mini haritanın kendisidir
 		const element = document.createElement('div');
 		element.className = 'btn';
 		element.id = 'btn-' + name;
@@ -182,6 +265,19 @@
 	}
 
 	let lastInteraction = '';
+	let lastMini = 0;
+	function drawMinimap() {
+		const state = session.mapState();
+		if (!state) return;
+		const router = session.router;
+		const c = router.center('map');
+		const radius = router.radius('map');
+		placeCircle(miniCanvas, c.x, c.y, radius);
+		const size = Math.round(radius * 2 * Math.min(window.devicePixelRatio || 1, 2));
+		if (miniCanvas.width !== size) miniCanvas.width = miniCanvas.height = size;
+		window.ViceMap.drawMini(miniCanvas.getContext('2d'), size, state);
+	}
+
 	function updateHud() {
 		const router = session.router;
 		const state = session.hud();
@@ -190,6 +286,7 @@
 
 		for (const name of L.buttonNames) {
 			const element = buttons[name];
+			if (!element) continue;
 			const visible = router.visible(name);
 			setHidden(element, !visible);
 			if (!visible) continue;
@@ -210,6 +307,12 @@
 		setText($('stick-hint'), state.inCar ? '< DİREKSİYON >' : '');
 		setStyle($('stick-base'), { fontSize: px(Math.max(16 * s, 9)) });
 
+		const now = performance.now();
+		if (now - lastMini >= MiniPeriod) {
+			lastMini = now;
+			drawMinimap();
+		}
+
 		const mission = $('mission');
 		const pause = router.center('pause');
 		const missionLeft = pause.x + 80 * s;
@@ -217,15 +320,44 @@
 		setText($('m-title'), state.title);
 		setText($('m-objective'), state.objective);
 		setText($('m-detail'), state.detail);
+		setText($('m-gps'), state.gps);
+		setHidden($('m-gps'), !state.gps);
 
 		setStyle($('money'), { right: px(40 * s), top: px(30 * s), fontSize: px(36 * t) });
 		setText($('money'), state.money);
 		setStyle($('speed'), { right: px(40 * s), top: px(30 * s + 46 * t), fontSize: px(42 * t) });
 		setText($('speed'), state.inCar ? `${state.speed} KM/H` : '');
 
+		const starsElement = $('stars');
+		setHidden(starsElement, !state.wanted);
+		if (state.wanted) {
+			setText($('stars-lit'), '★'.repeat(state.wanted));
+			setText($('stars-dim'), '★'.repeat(5 - state.wanted));
+			starsElement.classList.toggle('search', state.searching);
+			setStyle(starsElement, { right: px(40 * s), top: px(30 * s + (state.inCar ? 100 : 48) * t), fontSize: px(40 * t) });
+		}
+		const meter = $('meter');
+		const arresting = state.arrest > 0.02;
+		const hiding = !arresting && state.wanted > 0 && state.safe > 0.02;
+		setHidden(meter, !arresting && !hiding);
+		if (arresting || hiding) {
+			setText($('meter-label'), arresting ? 'YAKALANIYORSUN · UZAKLAŞ!' : 'SAKLANIYORSUN');
+			meter.classList.toggle('safe', hiding);
+			setStyle($('meter-fill'), { width: Math.round((arresting ? state.arrest : state.safe) * 100) + '%' });
+			setStyle(meter, { bottom: px(40 * s), fontSize: px(24 * t), width: px(Math.min(screen.width * 0.3, 460 * t)) });
+		}
+		const banner = $('banner');
+		setHidden(banner, !state.banner);
+		if (state.banner) {
+			setText($('banner-title'), state.banner.text);
+			setText($('banner-detail'), state.banner.detail);
+			setStyle(banner, { fontSize: px(30 * t) });
+		}
+
 		const toast = $('toast');
-		setHidden(toast, !state.toast);
-		if (state.toast) {
+		const showToast = !!state.toast && !state.banner; // yakalanma yazısının üstüne binmesin
+		setHidden(toast, !showToast);
+		if (showToast) {
 			setText(toast, state.toast);
 			setStyle(toast, { top: px(Math.max(260 * s, mission.offsetTop + mission.offsetHeight + 8)), fontSize: px(26 * t) });
 		}
@@ -244,6 +376,11 @@
 		setText($('menu-note'), text);
 	}
 
+	function showSettings() {
+		setText($('b-music'), `MÜZİK: ${settings.music ? 'AÇIK' : 'KAPALI'}`);
+		setText($('b-sfx'), `SES: ${settings.sfx ? 'AÇIK' : 'KAPALI'}`);
+	}
+
 	function showMenu(kind) {
 		const main = kind === 'main';
 		menu.classList.toggle('pause', !main);
@@ -251,41 +388,62 @@
 			continue: main && session.hasSave(),
 			new: main,
 			resume: !main,
+			map: !main,
 			save: !main,
 			main: !main,
 			quit: main && !!native,
+			music: true,
+			sfx: true,
 		};
 		for (const button of menu.querySelectorAll('button')) button.hidden = !visible[button.dataset.action];
+		showSettings();
 		$('b-continue').classList.toggle('primary', true);
 		$('b-new').classList.toggle('primary', !visible.continue);
 		confirmNew = false;
 		setText($('b-new'), 'YENİ OYUN');
 		setText($('menu-heading'), main ? 'VICE WORLD MOBILE' : 'DURAKLATILDI');
-		setText($('menu-sub'), main ? 'Porto Mercan  |  Aşama 1 · hafif Android sürümü' : '');
+		setText($('menu-sub'), main ? 'Porto Mercan  |  Aşama 2 · hafif Android sürümü' : '');
 		setText($('menu-help'), main
-			? 'Sol parmak: yürü / direksiyon  ·  Sağ parmak: etrafa bak  ·  Arabaya yaklaşınca BİN'
-			: (averageFps ? `Son ölçülen hız: ${averageFps} FPS` : ''));
+			? 'Sol parmak: yürü / direksiyon  ·  Sağ parmak: etrafa bak  ·  Arabaya yaklaşınca BİN  ·  Mini haritaya dokun: harita'
+			: (averageFps ? `Son ölçülen hız: ${averageFps} FPS  ·  Trafik yoğunluğu ${session.traffic.level + 1}/4` : ''));
 		setText($('menu-version'), `Sürüm ${native && native.version ? native.version() : Version} · özgün evren · Unreal sürümü değil`);
 		note(main ? '' : session.pauseSaved ? 'Otomatik kaydedildi.' : 'Kayıt başarısız!');
 	}
 
 	function syncMenu() {
-		const wanted = session.flow === 'menu' ? 'main' : session.flow === 'paused' ? 'pause' : 'playing';
+		const wanted = session.flow === 'menu' ? 'main' : session.flow === 'paused' ? 'pause' : session.flow === 'map' ? 'map' : 'playing';
 		if (wanted === shown) return;
 		shown = wanted;
 		const playing = wanted === 'playing';
-		menu.hidden = playing;
+		menu.hidden = wanted !== 'main' && wanted !== 'pause';
+		mapScreen.hidden = wanted !== 'map';
 		hud.hidden = !playing;
 		touch.hidden = !playing;
-		if (!playing) showMenu(wanted);
+		if (wanted === 'main' || wanted === 'pause') showMenu(wanted);
+		if (wanted === 'map') {
+			mapView = null;
+			mapDirty = true;
+		}
 		if (wanted === 'main') log(`MainMenuShown hasSave=${session.hasSave() ? 1 : 0}`);
-		if (playing) updateHud();
+		if (playing) {
+			lastMini = 0;
+			updateHud();
+		}
 		lastInteraction = '';
 		reportPending = true;
 	}
 
 	function activate(button) {
 		const action = button.dataset.action;
+		wakeSound();
+		if (action === 'music' || action === 'sfx') {
+			settings[action] = !settings[action];
+			saveSettings();
+			if (sound) sound.setSettings(settings);
+			showSettings();
+			log(`Settings music=${settings.music ? 1 : 0} sfx=${settings.sfx ? 1 : 0}`);
+		}
+		if (sound) sound.play({ type: 'click' });
 		if (action === 'new') {
 			if (session.hasSave() && !confirmNew) {
 				confirmNew = true;
@@ -299,6 +457,14 @@
 			if (!result.ok) note(result.note);
 		} else if (action === 'resume') {
 			session.resume();
+		} else if (action === 'map') {
+			session.openMap();
+		} else if (action === 'close') {
+			session.closeMap();
+		} else if (action === 'clear') {
+			session.clearWaypoint();
+			mapDirty = true;
+			reportPending = true;
 		} else if (action === 'save') {
 			note(session.save() ? 'Oyun kaydedildi.' : 'Kayıt başarısız!');
 		} else if (action === 'main') {
@@ -312,25 +478,71 @@
 	// Düğmeler işaretçi olaylarıyla çalışır: başka bir parmak ekranda dururken "click" üretilmez.
 	const pressed = new Map();
 	let lastPointerAction = -Infinity;
-	menu.addEventListener('pointerdown', (event) => {
-		const button = event.target.closest('button');
-		if (button) pressed.set(event.pointerId, button);
+	for (const container of [menu, mapScreen]) {
+		container.addEventListener('pointerdown', (event) => {
+			const button = event.target.closest('button');
+			if (button) pressed.set(event.pointerId, button);
+		});
+		container.addEventListener('pointercancel', (event) => pressed.delete(event.pointerId));
+		container.addEventListener('pointerup', (event) => {
+			const button = pressed.get(event.pointerId);
+			pressed.delete(event.pointerId);
+			if (!button || button.hidden) return;
+			const under = document.elementFromPoint(event.clientX, event.clientY);
+			if (!under || under.closest('button') !== button) return;
+			lastPointerAction = performance.now();
+			activate(button);
+		});
+		// "click" yalnızca klavyeyle seçimde (detail 0) kullanılır; dokunuşun ikinci kez sayılması önlenir.
+		container.addEventListener('click', (event) => {
+			const button = event.target.closest('button');
+			if (button && event.detail === 0 && performance.now() - lastPointerAction > 800) activate(button);
+		});
+	}
+
+	// ---------------------------------------------------------------- Büyük harita
+	let mapView = null;
+	let mapDirty = true;
+	// Haritaya dokunulan yere GPS hedefi koyar; hedefin yakınına dokunmak siler.
+	const mapTaps = new Map();
+	mapCanvas.addEventListener('pointerdown', (event) => {
+		event.preventDefault();
+		mapTaps.set(event.pointerId, toStage(event.clientX, event.clientY));
 	});
-	menu.addEventListener('pointercancel', (event) => pressed.delete(event.pointerId));
-	menu.addEventListener('pointerup', (event) => {
-		const button = pressed.get(event.pointerId);
-		pressed.delete(event.pointerId);
-		if (!button || button.hidden) return;
-		const under = document.elementFromPoint(event.clientX, event.clientY);
-		if (!under || under.closest('button') !== button) return;
-		lastPointerAction = performance.now();
-		activate(button);
+	mapCanvas.addEventListener('pointercancel', (event) => mapTaps.delete(event.pointerId));
+	mapCanvas.addEventListener('pointerup', (event) => {
+		const from = mapTaps.get(event.pointerId);
+		mapTaps.delete(event.pointerId);
+		if (!from || !mapView || session.flow !== 'map') return;
+		const p = toStage(event.clientX, event.clientY);
+		if (Math.hypot(p.x - from.x, p.y - from.y) > screen.height * 0.05) return;
+		const ratio = mapCanvas.width / screen.width;
+		const world = window.ViceMap.toWorld(mapView, p.x * ratio, p.y * ratio);
+		if (!window.ViceMap.inCity(world)) return;
+		session.toggleWaypoint(world.x, world.y);
+		mapDirty = true;
+		reportPending = true;
 	});
-	// "click" yalnızca klavyeyle seçimde (detail 0) kullanılır; dokunuşun ikinci kez sayılması önlenir.
-	menu.addEventListener('click', (event) => {
-		const button = event.target.closest('button');
-		if (button && event.detail === 0 && performance.now() - lastPointerAction > 800) activate(button);
-	});
+
+	function drawMapScreen(now) {
+		// Polis ışıkları yanıp söndüğü için harita saniyede birkaç kez yenilenir.
+		if (!mapDirty && now - lastMini < 250) return;
+		lastMini = now;
+		mapDirty = false;
+		const ratio = Math.min(window.devicePixelRatio || 1, 2);
+		const width = Math.round(screen.width * ratio);
+		const height = Math.round(screen.height * ratio);
+		if (mapCanvas.width !== width || mapCanvas.height !== height) {
+			mapCanvas.width = width;
+			mapCanvas.height = height;
+		}
+		const view = window.ViceMap.drawFull(mapCanvas.getContext('2d'), width, height, session.mapState());
+		view.points = (x, y) => devicePoint(x / ratio, y / ratio);
+		mapView = view;
+		$('b-clear').hidden = !session.waypoint;
+		setText($('map-info'), session.waypoint ? session.gpsText() : 'Haritada bir yere dokun: GPS hedefi koy');
+		setStyle(mapScreen, { fontSize: px(Math.max(screen.height / 720, 0.55) * 22) });
+	}
 
 	// ---------------------------------------------------------------- Sahne
 	const menuCar = L.createCar(L.City.vehicleSpawn());
@@ -347,11 +559,15 @@
 		return {
 			view,
 			time,
+			signalTime: session.time,
 			car: session.car,
 			hero: session.inCar ? null : session.hero,
 			insideCar: view.insideCar,
 			braking: session.inCar && (router.held('brake') || router.held('handbrake') || session.keys.has('KeyS') || session.keys.has('Space')),
 			markers: session.markers(),
+			civils: session.traffic.cars,
+			police: session.police.cars,
+			peds: session.traffic.peds,
 		};
 	}
 
@@ -362,22 +578,39 @@
 	let goodWindows = 0;
 	let reports = 0;
 
-	// Kare hızı düşükse çözünürlük kademeli azaltılır, rahatsa geri yükseltilir.
+	// Kare hızı düşükse önce çözünürlük, sonra trafik ve yaya sayısı kademeli azaltılır; rahatsa geri yükseltilir.
 	function measure(seconds) {
 		if (session.flow !== 'playing' || seconds > 0.5) return;
 		windowTime += seconds;
 		windowFrames++;
 		if (windowTime < 3) return;
 		averageFps = Math.round(windowFrames / windowTime);
-		if (reports++ % 3 === 0) log(`Perf fps=${averageFps} scale=${quality.toFixed(2)} canvas=${canvas.width}x${canvas.height}`);
-		goodWindows = averageFps >= 55 ? goodWindows + 1 : 0;
+		const traffic = session.traffic;
+		if (reports++ % 3 === 0) {
+			const drawn = renderer.drawn || { civils: 0, police: 0, peds: 0 };
+			log(`Perf fps=${averageFps} scale=${quality.toFixed(2)} canvas=${canvas.width}x${canvas.height} density=${traffic.level} drawn=${drawn.civils}/${drawn.police}/${drawn.peds}`);
+		}
+		goodWindows = averageFps >= 50 ? goodWindows + 1 : 0;
 		let next = quality;
-		if (averageFps < 32) next = Math.max(0.5, quality * 0.85);
-		else if (goodWindows >= 3) next = Math.min(1, quality * 1.1);
+		let density = traffic.level;
+		if (averageFps < 30) {
+			if (quality > 0.66) next = quality * 0.85;
+			else if (density > 0) density--;
+			else next = Math.max(0.5, quality * 0.85);
+		} else if (goodWindows >= 3) {
+			if (density < 2) density++;
+			else if (quality < 1) next = Math.min(1, quality * 1.1);
+			else if (density < 3 && averageFps >= 57) density++;
+		}
 		if (next !== quality) {
 			quality = next;
 			goodWindows = 0;
 			renderer.resize(screen.width, screen.height, Math.min(window.devicePixelRatio || 1, MaxPixelRatio) * quality);
+		}
+		if (density !== traffic.level) {
+			traffic.setDensity(density);
+			goodWindows = 0;
+			log(`Density level=${traffic.level} fps=${averageFps}`);
 		}
 		windowTime = 0;
 		windowFrames = 0;
@@ -388,11 +621,14 @@
 		requestAnimationFrame(frame);
 		const seconds = Math.max((now - last) / 1000, 0);
 		last = now;
-		session.update(Math.min(seconds, 0.1));
+		// Fizik küçük adımlarla ilerlediği için yavaş cihazda oyun ağır çekime düşmez.
+		session.update(Math.min(seconds, 0.25));
+		playSounds();
 		syncMenu();
 		// Çözünürlük değişikliği tuvali siler; aynı karede yeniden çizilsin diye ölçüm çizimden öncedir.
 		measure(seconds);
-		renderer.draw(scene(now / 1000));
+		if (session.flow === 'map') drawMapScreen(now);
+		else renderer.draw(scene(now / 1000));
 		if (session.flow === 'playing') updateHud();
 		reportLayout();
 	}
@@ -402,16 +638,24 @@
 		log('ContextLost');
 	});
 	canvas.addEventListener('webglcontextrestored', () => {
+		renderer.identity = null;
 		renderer.init();
 		log('ContextRestored');
 	});
 
 	function background() {
+		soundAllowed = false;
+		sleepSound();
 		session.onBackground();
 		syncMenu();
 	}
+	function foreground() {
+		soundAllowed = true;
+		wakeSound();
+	}
 	document.addEventListener('visibilitychange', () => {
 		if (document.hidden) background();
+		else foreground();
 	});
 	window.addEventListener('pagehide', background);
 	window.addEventListener('resize', layout);
@@ -426,10 +670,16 @@
 			return handled;
 		},
 		onHostPause: background,
+		onHostResume: foreground,
+		sound: () => sound,
+		settings,
+		drawn: () => renderer.drawn,
 	};
 
 	layout();
 	syncMenu();
 	log(`Ready version=${Version} pieces=${session.pieces.length} size=${screen.width}x${screen.height} ratio=${window.devicePixelRatio}`);
+	// Android uygulamasında ses dokunuş beklemeden başlayabilir.
+	if (native) wakeSound();
 	requestAnimationFrame(frame);
 })();

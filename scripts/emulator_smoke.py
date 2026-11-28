@@ -194,6 +194,44 @@ class Smoke:
         time.sleep(4)
         self.screenshot("yeni-oyun")
 
+    def traffic_and_sound(self):
+        found = self.log.wait(r"\[ViceTest\] Npc cars=(\d+) peds=(\d+)", 0, 90)
+        cars, peds = int(found.group(1)), int(found.group(2))
+        if cars < 5 or peds < 8:
+            raise Failure(f"trafik veya yaya yok: araç={cars} yaya={peds}")
+        self.log.wait(r"\[ViceTest\] Audio state=running music=1 sfx=1", 0, 60)
+        try:
+            level = self.log.wait(r"\[ViceTest\] Audio level=(\d+\.\d+)", 0, 30).group(1)
+            sound = f"ses motoru çalışıyor, çıkış düzeyi {level}"
+        except Failure:
+            sound = "ses motoru çalışıyor; çıkış düzeyi öykünücüde ölçülemedi"
+        return f"trafik aracı {cars}, yaya {peds}; {sound}"
+
+    def map_and_gps(self):
+        mark = self.log.mark()
+        self.tap(self.points("Controls")["map"])  # mini haritaya dokunma
+        self.log.wait(r"\[ViceTest\] MapOpened", mark)
+        city = self.log.wait(r"\[ViceTest\] MapButtons .*city=(\d+),(\d+);(\d+),(\d+)", mark)
+        left, top, right, bottom = map(int, city.groups())
+        bounds = self.log.last(r"\[ViceTest\] WebViewBounds x=(-?\d+) y=(-?\d+)")
+        target = (int(bounds.group(1)) + int(left + (right - left) * 0.84), int(bounds.group(2)) + int(top + (bottom - top) * 0.74))
+        time.sleep(3)
+        mark = self.log.mark()
+        self.tap(target)
+        waypoint = self.log.wait(r"\[ViceTest\] Waypoint x=(-?\d+) y=(-?\d+)", mark)
+        x, y = int(waypoint.group(1)), int(waypoint.group(2))
+        if x < 5000 or y < 2000:
+            raise Failure(f"GPS hedefi dokunulan yerde değil: {x},{y}")
+        self.log.wait(r"\[ViceTest\] MapButtons .*clear=", mark)
+        time.sleep(4)
+        self.screenshot("harita")
+        mark = self.log.mark()
+        self.tap(self.points("MapButtons")["close"])
+        self.log.wait(r"\[ViceTest\] MapClosed", mark)
+        time.sleep(4)
+        self.screenshot("gps")
+        return f"GPS hedefi {x},{y}"
+
     def walk_to_car(self):
         mark = self.log.mark()
         for attempt in range(1, 16):
@@ -214,24 +252,31 @@ class Smoke:
         self.screenshot("arac-ici")
 
     def drive_and_back(self):
-        gas = self.points("Controls")["gas"]
-        self.swipe(gas, gas, 5000)
+        controls = self.points("Controls")
+        gas, brake = controls["gas"], controls["brake"]
+        # Trafikte kaza yapmamak için kısa gaz, ardından fren.
+        self.swipe(gas, gas, 2000)
+        self.swipe(brake, brake, 1000)
         self.screenshot("surus")
         mark = self.log.mark()
         self.key(4)  # geri tuşu: duraklat
         self.log.wait(r"\[ViceTest\] Paused", mark)
         in_car, position = self.saved(mark)
         moved = math.dist(position, VehicleSpawn)
-        # 5 saniye basılı gaz: dokunuş erken iptal edilirse araç bu kadar gidemez.
+        # 2 saniye basılı gaz: dokunuş erken iptal edilirse araç bu kadar gidemez.
         if in_car != 1 or moved < 600:
             raise Failure(f"araç ilerlemedi: inCar={in_car} konum={position}")
         self.log.wait(r"MenuButtons pause", mark)
         time.sleep(3)
         self.screenshot("duraklat")
         mark = self.log.mark()
+        self.tap(self.points("MenuButtons pause")["music"])
+        self.log.wait(r"\[ViceTest\] Settings music=0 sfx=1", mark)
+        time.sleep(2)
+        mark = self.log.mark()
         self.key(4)
         self.log.wait(r"\[ViceTest\] Resumed", mark)
-        return f"araç {moved / 100:.0f} m ilerledi"
+        return f"araç {moved / 100:.0f} m ilerledi; müzik kapatıldı"
 
     def background(self):
         time.sleep(2)
@@ -261,9 +306,11 @@ class Smoke:
         self.log.wait(r"MenuButtons main", mark, 120)
         time.sleep(6)
         self.screenshot("kayitli-menu")
+        launched = mark
         mark = self.log.mark()
         self.tap(self.points("MenuButtons main")["continue"])
         self.log.wait(r"SessionStarted continue=1", mark)
+        self.log.wait(r"\[ViceTest\] Audio state=running music=0 sfx=1", launched)
         self.log.wait(r"\[ViceTest\] Controls ", mark)
         time.sleep(4)
         self.screenshot("devam-et")
@@ -272,7 +319,7 @@ class Smoke:
         in_car, after = self.saved(mark)
         if in_car != 1 or math.dist(before, after) > 20:
             raise Failure(f"kayıt korunmadı: önce {before}, sonra {after}, inCar={in_car}")
-        return f"araç konumu korundu {after}"
+        return f"araç konumu ve ses ayarı korundu {after}"
 
     def leave_car_and_quit(self):
         mark = self.log.mark()
@@ -292,6 +339,10 @@ class Smoke:
         self.log.wait(r"MenuButtons pause", mark)
         time.sleep(3)
         mark = self.log.mark()
+        self.tap(self.points("MenuButtons pause")["music"])
+        self.log.wait(r"\[ViceTest\] Settings music=1 sfx=1", mark)
+        time.sleep(2)
+        mark = self.log.mark()
         self.tap(self.points("MenuButtons pause")["main"])
         self.log.wait(r"MainMenuShown hasSave=1", mark)
         time.sleep(3)
@@ -305,7 +356,7 @@ class Smoke:
     def no_errors(self):
         lines = self.log.lines()
         problems = [line for line in lines
-                    if re.search(r"ScriptError|RenderProcessGone|ANR in " + PACKAGE, line)
+                    if re.search(r"ScriptError|AudioError|SettingsError|RenderProcessGone|ANR in " + PACKAGE, line)
                     or re.match(r"E/ViceWorld", line)]
         for index, line in enumerate(lines):
             if "FATAL EXCEPTION" in line and any(PACKAGE in other for other in lines[index:index + 4]):
@@ -315,10 +366,12 @@ class Smoke:
         return "çökme, ANR veya oyun hatası yok"
 
     def measurements(self):
-        perf = [m.group(1) for line in self.log.game() for m in [re.search(r"\[ViceTest\] (Perf .*)$", line)] if m]
+        perf = [m.group(1) for line in self.log.game() for m in [re.search(r"\[ViceTest\] ((?:Perf|Density) .*)$", line)] if m]
         self.note("Kare hızı (öykünücü yazılım çizimi; gerçek telefonu temsil etmez):")
-        for line in perf[-8:] or ["ölçüm yok"]:
+        for line in perf[-10:] or ["ölçüm yok"]:
             self.note("  " + line)
+        crimes = [m.group(1) for line in self.log.game() for m in [re.search(r"\[ViceTest\] ((?:Crime|Arrested) .*)$", line)] if m]
+        self.note("Sürüş sırasında polis olayı: " + ("; ".join(crimes) if crimes else "yok"))
 
     def memory(self):
         out = shell(f"dumpsys meminfo {PACKAGE}", check=False)
@@ -337,6 +390,8 @@ class Smoke:
             self.step("APK kurulumu", self.install)
             self.step("ilk açılış ve ana menü", self.first_launch)
             self.step("dokunarak yeni oyun", self.new_game)
+            self.step("trafik, yayalar ve ses", self.traffic_and_sound)
+            self.step("mini haritadan harita ve GPS hedefi", self.map_and_gps)
             self.step("sol çubukla arabaya yürüme", self.walk_to_car)
             self.step("araca binme", self.enter_car)
             self.step("gaz, geri tuşuyla duraklatma ve kayıt", self.drive_and_back)

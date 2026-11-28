@@ -116,7 +116,8 @@ test('dokunmatik: farklı ekranlarda düğmeler sığar ve çakışmaz', () => {
 				const c = r.center(a);
 				const radius = r.radius(a);
 				assert.ok(c.x - radius >= 0 && c.x + radius <= width && c.y - radius >= 0 && c.y + radius <= height, `${a} ${width}x${height}`);
-				if (a !== 'pause') assert.ok(c.x - radius > width * 0.45, `${a} çubuk alanında ${width}x${height}`);
+				// Çubuk alanı ekranın sol alt bölümüdür (x < %45, y > %30).
+				assert.ok(c.x - radius > width * 0.45 || c.y + radius <= height * 0.3, `${a} çubuk alanında ${width}x${height}`);
 				for (const b of shown.slice(i + 1)) {
 					const d = r.center(b);
 					assert.ok(Math.hypot(c.x - d.x, c.y - d.y) >= radius + r.radius(b), `${a}/${b} ${mode} ${width}x${height}`);

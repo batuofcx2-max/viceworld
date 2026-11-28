@@ -1,6 +1,6 @@
 # Vice World Mobile — hafif Android sürümü
 
-Özgün **Porto Mercan** şehrinde geçen küçük bir açık dünya oyununun ilk aşaması.
+Özgün **Porto Mercan** şehrinde geçen küçük bir açık dünya oyununun ikinci aşaması (sürüm 0.2.0).
 Çizim WebGL ile yapılır, Android uygulaması oyunu tam ekran bir WebView içinde çalıştırır.
 
 > **Bu sürüm Unreal Engine sürümü değildir.** Bulutta derlenebilmesi için hazırlanmış, grafikleri sade bir sürümdür.
@@ -28,17 +28,23 @@ Sol üstteki **II** düğmesi veya Android geri tuşu oyunu duraklatır ve kayde
 
 Görevler: **Eve Dönüş** (ana görev, $1.500), ardından **Zaman Dar** (zamanlı, $2.500) ve **Körfez Turu** (yarış, $3.000). Sarı işarete gidip BAŞLA'ya dokunun.
 
+**Harita ve GPS:** Sol üstteki mini haritaya (veya duraklatma menüsünde HARİTA'ya) dokunun. Haritada bir noktaya dokunursanız yol üzerinden GPS rotası çizilir; aynı noktaya yeniden dokunmak veya ROTAYI SİL hedefi kaldırır.
+
+**Polis ve aranma:** Yayaya çarpmak, araçlara hızla çarpmak veya polis aracına vurmak aranma yıldızı (★1–5) kazandırır. 3 yıldızdan itibaren barikat kurulur. Kurtulmak için polisin görüş alanından çıkıp yıldız düzeyine göre 14–45 sn saklanın ya da görülmeden **Güvenli Ev**'de (E) 4 sn bekleyin. Polis yanınızda ve siz neredeyse durmuşken sayaç dolarsa yakalanırsınız: yıldız başına $250 ceza (paranız yettiği kadar), etkin görev iptal olur, karakolun (P) önünde başlarsınız.
+
+**Ses:** Müzik ve efektler oyunun içinde kodla üretilir. Ana menü ve duraklatma menüsündeki MÜZİK / SES düğmeleri ayarı kalıcı olarak saklar.
+
 ## Bu sürümde olanlar ve olmayanlar
 
-Var: yürüme, koşma, zıplama, bir sürülebilir araba, 36 bloklu şehir bölgesi, çarpışma, üç görev, para, cihazda kayıt, dikey tarayıcıda otomatik yan çevirme.
+Var: yürüme, koşma, zıplama, bir sürülebilir araba, 36 bloklu şehir bölgesi, çarpışma, üç görev, para, cihazda kayıt, dikey tarayıcıda otomatik yan çevirme; şeritlerde ilerleyen ve trafik ışıklarına uyan araçlar, yayalar, cihazın hızına göre trafik yoğunluğu ayarı; mini harita, tam harita ve GPS; polis takibi, barikat, yakalanma, güvenli ev; özgün müzik ve ses efektleri.
 
-Henüz yok: ses ve müzik, trafik, yayalar, polis, silah ve dövüş, bina içleri, harita ekranı, birden fazla araç, ayarlar menüsü, çok oyunculu.
+Henüz yok: gece/gündüz döngüsü, hava durumu, NPC diyalogları ve günlük rutinleri, dükkân etkileşimleri, başka araçlara binme, silah ve dövüş, sağlık, envanter, telefon, profil ve görev listesi ekranları, grafik ve kontrol ayarları, bina içleri, çok oyunculu.
 
 ## Testler
 
 ```sh
-node --test tests/logic.test.js tests/session.test.js     # kurallar, fizik, kayıt; üç görev baştan sona
-PLAYWRIGHT_PATH=/yol/playwright node tests/e2e.js         # tarayıcıda çoklu dokunuş
+node --test tests/*.test.js                               # kurallar, fizik, kayıt, trafik, polis, ses; üç görev baştan sona
+PLAYWRIGHT_PATH=/yol/playwright node tests/e2e.js         # tarayıcıda çoklu dokunuş, harita, polis, ses
 python3 scripts/emulator_smoke.py build/ViceWorldMobile-Lite.apk build/smoke   # bağlı cihaz / öykünücü
 ```
 
@@ -65,6 +71,11 @@ Tarayıcıda denemek için `app/assets/index.html` dosyasını açmanız yeterli
 | Yol | İçerik |
 |---|---|
 | `app/assets/logic.js` | Şehir, fizik, görev, kayıt ve dokunma kuralları |
+| `app/assets/roads.js` | Yol ağı, trafik ışıkları, GPS rotası, karakol ve güvenli ev |
+| `app/assets/traffic.js` | Trafik araçları, yayalar ve araç çarpışmaları |
+| `app/assets/police.js` | Aranma düzeyi, polis takibi, barikat, yakalama |
+| `app/assets/map.js` | Mini harita ve harita ekranı |
+| `app/assets/audio.js` | Özgün müzik ve ses efektleri (WebAudio) |
 | `app/assets/session.js` | Oyun akışı ve kamera |
 | `app/assets/render.js` | WebGL çizimi |
 | `app/assets/game.js` | HUD, menüler, dokunma olayları |
@@ -72,4 +83,4 @@ Tarayıcıda denemek için `app/assets/index.html` dosyasını açmanız yeterli
 | `data/missions.json` | Görevler (`python3 scripts/make_assets.py` ile `missions.js` üretilir) |
 | `scripts/`, `tests/` | Derleme ve denetim betikleri, testler |
 
-Tüm şehir, karakterler, görevler ve simge özgündür.
+Tüm şehir, karakterler, görevler, müzik, sesler ve simge özgündür.

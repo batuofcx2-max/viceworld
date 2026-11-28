@@ -384,15 +384,15 @@
 		return hit;
 	}
 
-	// İnilecek ilk boş nokta: sol (sürücü), sağ, arka, ön.
-	function findExitSpot(car, world, limits) {
+	// İnilecek ilk boş nokta: sol (sürücü), sağ, arka, ön. blocked(x, y): başka araç gibi hareketli engeller.
+	function findExitSpot(car, world, limits, blocked) {
 		const yaw = toRad(car.yaw);
 		const f = { x: Math.cos(yaw), y: Math.sin(yaw) };
 		const r = { x: -f.y, y: f.x };
 		for (const [dir, distance] of [[r, -230], [r, 230], [f, -390], [f, 390]]) {
 			const x = car.x + dir.x * distance;
 			const y = car.y + dir.y * distance;
-			if (Math.abs(x) <= limits.halfExtent && Math.abs(y) <= limits.halfExtent && world.isFree(x, y, 36)) return { x, y };
+			if (Math.abs(x) <= limits.halfExtent && Math.abs(y) <= limits.halfExtent && world.isFree(x, y, 36) && !(blocked && blocked(x, y))) return { x, y };
 		}
 		return null;
 	}
@@ -540,6 +540,13 @@
 			}
 			return { event: null };
 		}
+		// Etkin görevi iptal eder (ör. polise yakalanınca); görev yeniden alınabilir.
+		abort() {
+			const entry = this.active();
+			if (!entry) return null;
+			Object.assign(entry, { state: State.available, objectiveIndex: 0, elapsed: 0 });
+			return entry.id;
+		}
 		export() {
 			return this.progress.map((p) => ({ ...p }));
 		}
@@ -606,7 +613,8 @@
 	}
 
 	// ---- Kayıt ----
-	const Save = { version: 1, maxMoney: 999999999999 };
+	// "wanted" (aranma puanı) ve "waypoint" (GPS hedefi) sonradan eklenen, isteğe bağlı alanlardır.
+	const Save = { version: 1, maxMoney: 999999999999, maxHeat: 25 };
 
 	function addMoney(balance, reward) {
 		const base = clamp(Number.isFinite(balance) ? balance : 0, 0, Save.maxMoney);
@@ -633,13 +641,22 @@
 		fix(save.hasVehicle && !poseValid(save.vehicle, limits), () => (save.vehicle = City.vehicleSpawn()));
 		fix(typeof save.inVehicle !== 'boolean' || (save.inVehicle && !save.hasVehicle), () => (save.inVehicle = false));
 		fix(!Array.isArray(save.missions), () => (save.missions = []));
+		if (save.wanted !== undefined) {
+			fix(!Number.isFinite(save.wanted) || save.wanted < 0, () => (save.wanted = 0));
+			fix(save.wanted > Save.maxHeat, () => (save.wanted = Save.maxHeat));
+		}
+		if (save.waypoint !== undefined && save.waypoint !== null) {
+			const w = save.waypoint;
+			fix(!w || !Number.isFinite(w.x) || !Number.isFinite(w.y) || Math.abs(w.x) > limits.halfExtent || Math.abs(w.y) > limits.halfExtent, () => (save.waypoint = null));
+		}
 		return repaired ? 'repaired' : 'ok';
 	}
 
 	// ---- Dokunmatik kontroller ----
 	// Yerleşim 1080 birim yükseklik referansına göredir ve ekran yüksekliğiyle ölçeklenir.
 	const buttonSpecs = {
-		pause: { anchor: 'tl', x: 75, y: 75, r: 48, foot: true, car: true },
+		pause: { anchor: 'tl', x: 370, y: 75, r: 48, foot: true, car: true },
+		map: { anchor: 'tl', x: 170, y: 170, r: 130, foot: true, car: true },
 		jump: { anchor: 'br', x: 150, y: 200, r: 88, foot: true, car: false },
 		sprint: { anchor: 'br', x: 360, y: 140, r: 76, foot: true, car: false },
 		interact: { anchor: 'br', x: 160, y: 475, r: 82, foot: true, car: true },
@@ -795,7 +812,7 @@
 	}
 
 	const ViceLogic = {
-		clamp, toRad, wrapDeg, approach, City, makeWorld, Hero, createHero, stepHero, Car, createCar, forwardSpeed, speedKmh, canExit, stepCar,
+		clamp, toRad, wrapDeg, approach, makeRandom, City, makeWorld, Hero, createHero, stepHero, Car, createCar, forwardSpeed, speedKmh, canExit, stepCar,
 		findExitSpot, carObstacles, followCamera, State, parseMissions, MissionBook, typeLabel, heading, describeTarget, Save, addMoney,
 		sanitizeSave, TouchRouter, buttonNames, buttonSpecs,
 	};
