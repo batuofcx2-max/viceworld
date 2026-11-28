@@ -1,0 +1,11 @@
+build/
+signing/
+ci/
+apk/
+smoke/
+results/
+*.keystore
+*.jks
+*.apk
+__pycache__/
+node_modules/
