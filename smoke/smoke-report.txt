@@ -1,0 +1,28 @@
+  Android: 14
+  API: 34
+  Model: sdk_gphone64_x86_64
+  İşlemci mimarisi: x86_64,arm64-v8a
+  Ekran: Physical size: 1080x1920 / Physical density: 420
+[GECTI] cihaz (2.6 sn) - cihaz hazır
+[GECTI] APK kurulumu (1.8 sn)
+[GECTI] ilk açılış ve ana menü (13.7 sn) - Ready version=0.2.0 pieces=2026 size=732x412 ratio=2.625
+[GECTI] dokunarak yeni oyun (10.5 sn)
+[GECTI] trafik, yayalar ve ses (0.1 sn) - trafik aracı 14, yaya 26; ses motoru çalışıyor, çıkış düzeyi 0.039
+[GECTI] mini haritadan harita ve GPS hedefi (14.4 sn) - GPS hedefi 14800,11055
+[GECTI] sol çubukla arabaya yürüme (9.7 sn) - 2 kaydırma
+[GECTI] araca binme (5.1 sn)
+[GECTI] gaz, geri tuşuyla duraklatma ve kayıt (18.0 sn) - araç 29 m ilerledi; müzik kapatıldı
+Bellek (uygulama süreci, PSS; WebView çizim süreci hariç): 88 MB
+[GECTI] arka plana alma ve geri dönme (15.1 sn)
+[GECTI] uygulamayı kapatıp DEVAM ET (çevrimdışı kayıt) (26.3 sn) - araç konumu ve ses ayarı korundu (-350, 694)
+[GECTI] araçtan inme, ana menü ve çıkış (26.2 sn)
+[GECTI] hata denetimi (0.3 sn) - çökme, ANR veya oyun hatası yok
+Kare hızı (öykünücü yazılım çizimi; gerçek telefonu temsil etmez):
+  Perf fps=6 scale=1.00 canvas=1281x721 density=2 drawn=6/0/8
+  Perf fps=4 scale=0.61 canvas=787x443 density=2 drawn=2/0/6
+  Density level=1 fps=4
+  Density level=0 fps=4
+  Perf fps=5 scale=0.52 canvas=669x376 density=0 drawn=1/0/5
+  Perf fps=3 scale=1.00 canvas=1281x721 density=2 drawn=6/0/14
+Sürüş sırasında polis olayı: yok
+SONUC: BAŞARILI (13 adım geçti)

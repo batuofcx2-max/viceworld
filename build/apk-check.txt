@@ -1,0 +1,26 @@
+[GECTI] APK dosyası var: build/ViceWorldMobile-Lite.apk
+[GECTI] dosya boyutu: 161885 bayt
+[GECTI] zip bütünlüğü: 29 girdi
+[GECTI] zorunlu dosyalar: tamam
+[GECTI] oyun dosyaları kaynakla aynı: bayt bayt aynı
+[GECTI] classes.dex başlığı: 11452 bayt
+[GECTI] MainActivity dex içinde
+[GECTI] resources.arsc sıkıştırılmamış ve hizalı (Android 11+)
+[GECTI] APK imza bloğu (v2/v3)
+[GECTI] aapt2 paketi okuyabiliyor
+[GECTI] paket adı: com.viceworld.mobile.lite 4 0.2.0.4
+[GECTI] en düşük Android sürümü (API 24)
+[GECTI] hedef API 34
+[GECTI] başlatılabilir etkinlik
+[GECTI] izin istemiyor
+[GECTI] apksigner doğrulaması
+[BILGI] Verified using v1 scheme (JAR signing): false
+[BILGI] Verified using v2 scheme (APK Signature Scheme v2): true
+[BILGI] Verified using v3 scheme (APK Signature Scheme v3): true
+[BILGI] Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+[BILGI] Verified using v3.2 scheme (APK Signature Scheme v3.2): false
+[BILGI] Verified using v4 scheme (APK Signature Scheme v4): false
+[BILGI] V3.0 Signer: certificate SHA-256 digest: 73a4e7faa0fd84421323932bf10cf837a37b29eb7444bcf55e34d90ea1bf7317
+[BILGI] V3.0 Signer: public key SHA-256 digest: d460ffe4bfe316689811c4aaa341d02a95897460688e6f846d2ff719b7a0cdf8
+[BILGI] SHA-256: 9124d17f00ae38faf608b0ff6fc9ab18802323a6a12734dc04245eed83ad35f7
+SONUC: ÇALIŞTIRILAN DENETİMLER GEÇTİ

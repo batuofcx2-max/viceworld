@@ -1,0 +1,52 @@
+build-tools: /usr/local/lib/android/sdk/build-tools/37.0.0
+platform:    /usr/local/lib/android/sdk/platforms/android-36
+javac 17.0.21.1
+missions.js güncel
+== Kaynaklar
+== Java
+== Dex
+== Hizalama ve imza
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v3.2 scheme (APK Signature Scheme v3.2): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+V3.0 Signer: certificate DN: CN=Vice World Mobile (gelistirme), O=ViceWorld, C=TR
+V3.0 Signer: certificate SHA-256 digest: 73a4e7faa0fd84421323932bf10cf837a37b29eb7444bcf55e34d90ea1bf7317
+V3.0 Signer: certificate SHA-1 digest: 1a5f81b8e3951bac8fb70730cea7907adf3429b4
+V3.0 Signer: certificate MD5 digest: 3915b849ea876ebf589222b0598d733d
+V3.0 Signer: key algorithm: RSA
+V3.0 Signer: key size (bits): 2048
+V3.0 Signer: public key SHA-256 digest: d460ffe4bfe316689811c4aaa341d02a95897460688e6f846d2ff719b7a0cdf8
+V3.0 Signer: public key SHA-1 digest: 18b8d8211e035fa661b1a595087d836c5cc11a1a
+V3.0 Signer: public key MD5 digest: 6e4e5ac6555a741f095a20f2eb71834e
+== Sonuç
+package: name='com.viceworld.mobile.lite' versionCode='4' versionName='0.2.0.4' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+minSdkVersion:'24'
+targetSdkVersion:'34'
+application-label:'Vice World Mobile'
+application-icon-160:'res/mipmap-anydpi-v26/ic_launcher.xml'
+application-icon-240:'res/mipmap-anydpi-v26/ic_launcher.xml'
+application-icon-320:'res/mipmap-anydpi-v26/ic_launcher.xml'
+application-icon-480:'res/mipmap-anydpi-v26/ic_launcher.xml'
+application-icon-640:'res/mipmap-anydpi-v26/ic_launcher.xml'
+application-icon-65534:'res/mipmap-anydpi-v26/ic_launcher.xml'
+application: label='Vice World Mobile' icon='res/mipmap-anydpi-v26/ic_launcher.xml'
+application-debuggable
+launchable-activity: name='com.viceworld.mobile.lite.MainActivity'  label='' icon=''
+feature-group: label=''
+  uses-gl-es: '0x20000'
+  uses-feature-not-required: name='android.hardware.touchscreen'
+  uses-feature: name='android.hardware.screen.landscape'
+  uses-implied-feature: name='android.hardware.screen.landscape' reason='one or more activities have specified a landscape orientation'
+main
+supports-screens: 'small' 'normal' 'large' 'xlarge'
+supports-any-density: 'true'
+locales: '--_--'
+densities: '160' '240' '320' '480' '640' '65534'
+-rw-r--r-- 1 runner runner 161885 Dec  1 02:18 /home/runner/work/viceworld/viceworld/build/ViceWorldMobile-Lite.apk
+9124d17f00ae38faf608b0ff6fc9ab18802323a6a12734dc04245eed83ad35f7  /home/runner/work/viceworld/viceworld/build/ViceWorldMobile-Lite.apk

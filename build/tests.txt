@@ -1,0 +1,91 @@
+v24.22.3
+✔ ses: menü, serbest dolaşım, kovalamaca ve duraklatma (3.306854ms)
+✔ motor: hızla yükselen vitesli ses, gazla güçlenir, geri viteste de çalışır (2.370223ms)
+✔ lastik ve siren: yalnızca gerektiğinde, uzaklığa göre (0.424594ms)
+✔ müzik: her bölümde kesintisiz ölçüler, makul notalar, kovalamaca daha hızlı (4.938165ms)
+✔ dokunmatik: ölü bölge (2.640548ms)
+✔ dokunmatik: yukarı sürüklemek ileri demektir (0.666176ms)
+✔ dokunmatik: çoklu dokunuş birbirini etkilemez (0.568603ms)
+✔ dokunmatik: basma olayı bir kez tüketilir (0.297877ms)
+✔ dokunmatik: gizli etkileşim düğmesine basılamaz (0.579735ms)
+✔ dokunmatik: araç kontrolleri (0.486269ms)
+✔ dokunmatik: mod değişimi ve yinelenen parmak kimliği tuşları bırakır (0.357008ms)
+✔ dokunmatik: farklı ekranlarda düğmeler sığar ve çakışmaz (4.445604ms)
+✔ görev: hatalı veri reddedilir (0.971798ms)
+✔ görev: tam akış, kilit açma ve tek seferlik ödül (0.919429ms)
+✔ görev: süre dolunca başarısız olur ve yeniden denenir (0.300412ms)
+✔ görev: aşırı veya geçersiz zaman adımı sınırlanır (5.680754ms)
+✔ görev: ilerleme kaydedilip yüklenir, bozuk kayıt onarılır (2.812312ms)
+✔ görev: yön ve mesafe metni (0.363079ms)
+✔ kayıt: geçerli veri değişmez, bozuk veri onarılır (0.75386ms)
+✔ kayıt: sürüm denetimi ve para sınırı (0.202769ms)
+✔ şehir: yerleşim C++ sürümüyle parça parça aynı (31.333265ms)
+✔ şehir: 200 tohumda yollar ve doğuş noktaları açık (190.095759ms)
+✔ şehir: görev noktaları açık ve sürüş hedefleri yolda (0.844008ms)
+✔ karakter: yürüme ve koşma hızı, bakış yönüne göre ileri (2.824863ms)
+✔ karakter: zıplama yaklaşık 1,4 m yükselir ve yere iner (0.734283ms)
+✔ karakter: bina, bariyer ve araç içinden geçemez (25.060136ms)
+✔ araç: hızlanma, en yüksek hız, fren ve geri vites (13.922765ms)
+✔ araç: direksiyon sağa pozitif, el freni savurur, boşta durur (8.414126ms)
+✔ araç: binaya çarpınca içine girmez (4.233206ms)
+✔ araç: iniş yalnızca yavaşken ve boş noktaya (0.526885ms)
+✔ kamera: araya bina girerse öne çekilir (0.473535ms)
+# yakalama süreleri (sn): en kısa 8.3, en uzun 19.5, ortalama 13.2
+✔ aranma: suç puanları yıldız düzeyini belirler, aynı olay tekrar sayılmaz (3.576949ms)
+✔ polis: düzeye göre araç sayısı, araçlar uzakta ve yolda doğar (324.744249ms)
+✔ polis: yaya veya araçta duran oyuncuya yetişip yakalar, şiddetli çarpmaz (288.937787ms)
+✔ polis: kaldırımda veya blok içinde saklanmayan yaya da yakalanır (63.212317ms)
+✔ polis: hızlı hareket eden oyuncu yakalanmaz (37.495563ms)
+✔ kaçış: görülmeden yeterince süre geçerse aranma biter (5.26151ms)
+✔ kaçış: güvenli evde görülmeden beklemek aranmayı siler (4.448299ms)
+✔ kaçış: güvenli evde olsa da polis görüyorsa süre işlemez (2.603028ms)
+✔ barikat: üç yıldızda hızlı giden oyuncunun önüne, yolu kesecek şekilde kurulur (7.519523ms)
+✔ barikat: iki yıldızda veya yavaş giderken kurulmaz (12.678922ms)
+✔ polis: aranma bitince araçlar uzaklaşıp kaybolur (39.635253ms)
+# zamanlı etaplar (sn): 15.4, 15.0, 15.7 | yarış etapları (sn): 13.9, 25.1, 20.3, 13.9
+# trafik tohumu 11: zamanlı 16/16/16 sn, yarış 15/29/25/16 sn, suç 0, yakalanma 0
+# trafik tohumu 22: zamanlı 16/16/19 sn, yarış 21/29/25/17 sn, suç 0, yakalanma 0
+# trafik tohumu 33: zamanlı 17/16/19 sn, yarış 21/27/25/16 sn, suç 0, yakalanma 0
+✔ yeni oyun: başlangıç durumu, HUD ve ilk kayıt (45.795835ms)
+✔ devam et: kayıt yoksa, bozuksa veya sürümü farklıysa açıklama verir (17.435036ms)
+✔ kayıt yazılamazsa oturum kapatılmaz (5.136135ms)
+✔ duraklatma, geri tuşu, arka plan ve otomatik kayıt (827.624136ms)
+✔ araçtan yalnızca yavaşken inilir; kamera değişir (55.885544ms)
+✔ zamanlı görev süre dolunca başarısız olur (552.38999ms)
+✔ tam oyun: üç görev baştan sona, arada kaydet-kapat-devam et (186.119821ms)
+✔ tam oyun: trafik ve polis açıkken de üç görev tamamlanabilir (4448.218644ms)
+✔ yakalanma: ceza kesilir, görev iptal olur, karakol önünde devam edilir (151.888787ms)
+✔ aranma düzeyi kaydedilir; devam edince kovalamaca sürer (39.266879ms)
+✔ Aşama 1 kaydı (aranma ve GPS alanı yok) sorunsuz yüklenir (1.532104ms)
+✔ bozuk aranma ve GPS alanları onarılır (2.526362ms)
+✔ harita ve GPS: haritada hedef koy, rota göster, varınca sil (89.618139ms)
+✔ görev hedefi için rota ve dönüş yönü gösterilir (9.950952ms)
+✔ çarpışma ve yayaya çarpma suç sayılır, aranma başlar (7.071085ms)
+✔ park etmiş araca vuran trafik veya polis oyuncunun suçu sayılmaz (11.455977ms)
+✔ inerken yandaki araçların üstüne çıkılmaz (9.862977ms)
+✔ trafik sayısı günlüğe yazılır ve oturum bitince temizlenir (45.929562ms)
+# seed 7: 18 araç, 34 yaya, son ortalama hız 14 km/s
+# seed 99: 18 araç, 34 yaya, son ortalama hız 14 km/s
+# seed 2024: 18 araç, 34 yaya, son ortalama hız 25 km/s
+✔ yol: şerit, kavşak ve sonraki şerit kesintisiz birleşir (sağdan trafik) (41.131134ms)
+✔ yol: ışıklar iki yönde birden yeşil olmaz, her yön sırayla yeşil görür (11.693819ms)
+✔ yol: rota yalnızca yollardan geçer ve en kısadır (120.652875ms)
+✔ yol: bir sonraki dönüş yönü ve uzaklığı doğru (1.068478ms)
+✔ yol: blok içindeki hedef en yakın yola bağlanır, haritada dokunma yola oturur (2.301054ms)
+✔ özel yerler: karakol ve garaj boş alanda, doğuş noktaları serbest (27.897662ms)
+✔ trafik: beş dakikada çarpışma, kırmızıda geçiş, bina içi veya kilitlenme yok (3792.72667ms)
+✔ trafik: yayalar kaldırımda ve geçitte kalır, trafik onları ezmez (606.705289ms)
+✔ trafik: şeritte park edilmiş araç çarpılmadan yanından geçilir (11.007593ms)
+✔ trafik: önüne duran yayayı görünce durur, korna çalar, sonra yanından geçer (5.420522ms)
+✔ trafik: sola dönecek araç, karşıdan hızla gelen oyuncuya yol verir (4.394043ms)
+✔ yaya: hızlı gelen oyuncu aracından kaçar; çarpılırsa düşer, kalkıp uzaklaşır (8.046781ms)
+✔ çarpışma: momentum aktarılır, sivil araç savrulur ve şeride geri döner (5.962165ms)
+✔ yoğunluk: düzeye göre sayı azalır/artar, oyuncunun dibinde doğmaz (149.200031ms)
+ℹ tests 74
+ℹ suites 0
+ℹ pass 74
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6784.594604

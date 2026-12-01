@@ -1,0 +1,505 @@
+W/earchbox:search( 1892): Long monitor contention with owner CronetInit (3341) at void il.run()(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):3) waiters=0 in iu org.chromium.net.impl.CronetUrlRequestContext.b(java.lang.String, org.chromium.net.UrlRequest$Callback, java.util.concurrent.Executor, int, java.util.Collection, boolean, boolean, boolean, boolean, int, boolean, int, org.chromium.net.RequestFinishedInfo$Listener, int, long) for 648ms
+W/PackageManager(  549): Not removing non-existent package com.viceworld.mobile.lite
+V/BackupManagerService(  549): [UserID:0] restoreAtInstall pkg=com.viceworld.mobile.lite token=1 restoreSet=0
+V/SplashScreenExceptionList(  549): SplashScreen checking exception for package com.viceworld.mobile.lite (target sdk:34) -> false
+V/WindowManagerShell(  914): Transition requested: android.os.BinderProxy@74f50e0 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.viceworld.mobile.lite/.MainActivity } baseActivity=ComponentInfo{com.viceworld.mobile.lite/com.viceworld.mobile.lite.MainActivity} topActivity=ComponentInfo{com.viceworld.mobile.lite/com.viceworld.mobile.lite.MainActivity} origActivity=null realActivity=ComponentInfo{com.viceworld.mobile.lite/com.viceworld.mobile.lite.MainActivity} numActivities=1 lastActiveTime=49138 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@4a9df99} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{7cb025e com.viceworld.mobile.lite.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+I/ActivityTaskManager(  549): START u0 {flg=0x10000000 cmp=com.viceworld.mobile.lite/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+D/CarrierSvcBindHelper( 1145): onPackageAdded: com.viceworld.mobile.lite
+D/CoreBackPreview(  549): Window{5cdeca4 u0 Splash Screen com.viceworld.mobile.lite}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@15f72ed, mPriority=0, mIsAnimationCallback=false}
+D/ImsResolver( 1145): maybeAddedImsService, packageName: com.viceworld.mobile.lite
+I/SdkSandboxManager(  549): No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10192, mPackageName='com.viceworld.mobile.lite, mAppProcessToken='null'}
+V/GameManagerService_GamePackageConfiguration(  549): No android.game_mode_config meta-data found for package com.viceworld.mobile.lite
+V/GameManagerService(  549): Package configuration not found for com.viceworld.mobile.lite
+I/ActivityManager(  549): Start proc 3672:com.viceworld.mobile.lite/u0a192 for next-top-activity {com.viceworld.mobile.lite/com.viceworld.mobile.lite.MainActivity}
+V/WindowManager(  549): Sent Transition #7 createdAt=12-01 02:20:06.818 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.viceworld.mobile.lite/.MainActivity } baseActivity=ComponentInfo{com.viceworld.mobile.lite/com.viceworld.mobile.lite.MainActivity} topActivity=ComponentInfo{com.viceworld.mobile.lite/com.viceworld.mobile.lite.MainActivity} origActivity=null realActivity=ComponentInfo{com.viceworld.mobile.lite/com.viceworld.mobile.lite.MainActivity} numActivities=1 lastActiveTime=49138 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{9774c66 Task{e746b81 #8 type=standard A=10192:com.viceworld.mobile.lite}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{df6cba7 com.viceworld.mobile.lite.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+V/WindowManager(  549):     info={id=7 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{9774c66 Task{e746b81 #8 type=standard A=10192:com.viceworld.mobile.lite}}} m=OPEN f=NONE leash=Surface(name=Task=8)/@0xfa7d5af sb=Rect(0, 0 - 1080, 1920) eb=Rect(0, 0 - 1080, 1920) d=0 endFixedRotation=1},{WCT{RemoteToken{e4bc854 Task{c3821c2 #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x5f7d15a sb=Rect(0, 0 - 1080, 1920) eb=Rect(0, 0 - 1080, 1920) d=0}]}
+V/WindowManager(  549):     info={id=8 t=CHANGE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{9774c66 Task{e746b81 #8 type=standard A=10192:com.viceworld.mobile.lite}}} m=CHANGE f=NONE p=WCT{RemoteToken{a732987 DefaultTaskDisplayArea@227150939}} leash=Surface(name=Task=8)/@0xfa7d5af sb=Rect(0, 0 - 1080, 1920) eb=Rect(0, 0 - 1920, 1080) d=0 r=0->1:-1},{WCT{RemoteToken{a732987 DefaultTaskDisplayArea@227150939}} m=CHANGE f=NONE p=WCT{RemoteToken{f1a00b4 Display{#0 state=ON size=1920x1080 ROTATION_90}}} leash=Surface(name=DefaultTaskDisplayArea)/@0xa74dd05 sb=Rect(0, 0 - 1080, 1920) eb=Rect(0, 0 - 1920, 1080) d=0 r=0->1:-1},{WCT{RemoteToken{f1a00b4 Display{#0 state=ON size=1920x1080 ROTATION_90}}} m=CHANGE f=IS_DISPLAY leash=Surface(name=WindowedMagnification:0:31)/@0xcc845fe sb=Rect(0, 0 - 1080, 1920) eb=Rect(0, 0 - 1920, 1080) d=0 r=0->1:3}]}
+W/ziparchive( 3672): Unable to open '/data/app/~~rAvc0HWykE_7ZnDCuqOWJw==/com.viceworld.mobile.lite-iZko9uL8OzMziwr7DBX-HA==/base.dm': No such file or directory
+W/ziparchive( 3672): Unable to open '/data/app/~~rAvc0HWykE_7ZnDCuqOWJw==/com.viceworld.mobile.lite-iZko9uL8OzMziwr7DBX-HA==/base.dm': No such file or directory
+D/nativeloader( 3672): Configuring clns-6 for other apk /data/app/~~rAvc0HWykE_7ZnDCuqOWJw==/com.viceworld.mobile.lite-iZko9uL8OzMziwr7DBX-HA==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~rAvc0HWykE_7ZnDCuqOWJw==/com.viceworld.mobile.lite-iZko9uL8OzMziwr7DBX-HA==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.viceworld.mobile.lite
+V/GraphicsEnvironment( 3672): ANGLE GameManagerService for com.viceworld.mobile.lite: false
+V/GraphicsEnvironment( 3672): com.viceworld.mobile.lite is not listed in per-application setting
+D/CarrierSvcBindHelper( 1145): onPackageModified: com.viceworld.mobile.lite
+D/ImsResolver( 1145): maybeAddedImsService, packageName: com.viceworld.mobile.lite
+I/SafetyLabelChangedBroadcastReceiver(  919): received broadcast packageName: com.viceworld.mobile.lite, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{29059b com.android.cts.priv.ctsshim/10170} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{20ecd38 com.google.android.youtube/10139} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{424a111 com.android.internal.display.cutout.emulation.corner/10034} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{d1f276 com.android.internal.display.cutout.emulation.double/10048} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{e886077 com.google.android.googlequicksearchbox/10132} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{7f84e4 com.google.android.onetimeinitializer/10125} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{d213d4d com.google.android.ext.shared/10100} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{e62c002 com.android.internal.systemui.navbar.gestural_wide_back/10004} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{a188d13 com.android.virtualmachine.res/10179} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{7220b50 com.google.android.federatedcompute/10180} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{8d16149 com.android.managedprovisioning.auto_generated_rro_product__/10021} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{440da4e com.android.carrierconfig.auto_generated_rro_vendor__/10077} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{874e76f com.android.systemui.emulation.pixel_3_xl/10033} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{7248c7c com.android.systemui.emulation.pixel_4_xl/10059} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{145c905 com.android.systemui.emulation.pixel_fold/10006} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{cd44d5a com.android.simappdialog.auto_generated_rro_product__/10028} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{3928b8b com.android.htmlviewer/10114} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{46bf468 com.google.android.health.connect.backuprestore/10178} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{6def081 com.android.systemui.auto_generated_rro_product__/10031} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{ef9e526 com.google.android.apps.messaging/10131} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{59c5567 com.google.android.soundpicker/10137} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{a3fef14 com.google.android.marvin.talkbackoverlay/10076} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{58913bd com.google.android.configupdater/10129} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{8f2db2 com.android.internal.emulation.pixel_3a_xl/10044} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{68ee103 com.android.internal.emulation.pixel_6_pro/10015} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{eb6e880 com.android.internal.emulation.pixel_7_pro/10022} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{1b82eb9 com.android.internal.emulation.pixel_8_pro/10058} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{5be72fe com.android.internal.emulation.pixel_3a/10053} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{7948a5f com.android.internal.emulation.pixel_4a/10008} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{e20cac com.android.internal.emulation.pixel_6a/10020} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{923fd75 com.android.internal.emulation.pixel_7a/10030} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{90ac10a com.google.android.overlay.googlewebview/10049} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{8216d7b com.google.android.hotspot2.osulogin/10176} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{db94798 com.android.simappdialog/10112} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{343fbf1 com.android.internal.display.cutout.emulation.hole/10073} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{81be3d6 com.android.internal.display.cutout.emulation.tall/10065} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{cf6657 com.android.internal.systemui.navbar.threebutton/10068} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{7c74544 com.android.camera2/10142} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{d8b662d com.android.systemui.auto_generated_rro_vendor__/10079} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{14a6762 com.google.android.deskclock/10153} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{ffa10f3 com.android.internal.systemui.navbar.twobutton/10017} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{d9571b0 com.google.android.as/10128} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{f653829 com.google.android.gm/10140} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{deb97ae com.android.internal.systemui.navbar.gestural_extra_wide_back/10045} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{41ac94f com.android.systemui.emulation.pixel_3/10012} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{ad7f8dc com.android.systemui.emulation.pixel_4/10037} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{1f02de5 com.android.systemui.emulation.pixel_5/10071} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{55d80ba com.android.systemui.emulation.pixel_6/10074} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{fe4ab6b com.android.systemui.emulation.pixel_7/10072} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{59c6c8 com.android.systemui.emulation.pixel_8/10070} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{77ac361 com.android.nfc.auto_generated_rro_product__/10025} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{4d2ee86 com.android.printspooler/10104} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{4209347 com.android.emergency.auto_generated_rro_product__/10038} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{ea88774 com.google.android.connectivity.resources.goldfish.overlay/10080} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{ebf349d com.android.dreams.basic/10103} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{7df6d12 com.google.android.networkstack.tethering.emulator/10019} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{b491ce3 com.android.providers.settings.auto_generated_rro_product__/10002} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{f80a6e0 com.google.android.as.oss/10120} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{ddf7d99 com.android.traceur.auto_generated_rro_product__/10023} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{dc3485e com.google.android.devicelockcontroller/10188} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{2e6a43f com.google.android.dialer/10130} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{9f9510c com.android.internal.emulation.pixel_3/10046} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{1215a55 com.android.internal.emulation.pixel_4/10060} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{7778c6a com.android.internal.emulation.pixel_5/10027} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{eab455b com.android.internal.emulation.pixel_6/10041} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{d7071f8 com.android.internal.emulation.pixel_7/10067} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{96a46d1 com.android.internal.emulation.pixel_8/10036} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{a7a0536 com.google.android.captiveportallogin/10115} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{14edc37 com.android.musicfx/10089} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{f36b5a4 com.google.android.apps.docs/10155} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{2be7bf0 com.google.android.apps.maps/10152} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{67b7f0d com.google.android.modulemetadata/10147} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{4593ec2 com.google.android.markup/10135} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{72b04d3 com.android.providers.settings.auto_generated_rro_vendor__/10081} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{6fb8810 com.google.android.rkpdapp/10186} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{8edff09 com.google.android.contacts/10154} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{b00850e com.android.server.telecom.auto_generated_rro_product__/10029} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{e971b2f com.google.android.overlay.googleconfig/10055} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{5f9153c com.android.chrome/10150} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{7ee82c5 com.android.bips.auto_generated_rro_product__/10035} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{5c3e41a com.google.android.apps.customization.pixel/10143} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{a043b4b com.google.android.tag/10082} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{4e04928 com.google.android.overlay.permissioncontroller/10009} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{6b98641 com.google.android.partnersetup/10124} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{b2c27e6 com.google.android.apps.wallpaper.nexus/10141} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{7d94127 com.google.android.apps.nexuslauncher/10169} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{484cfd4 com.google.android.nearby.halfsheet/10190} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{5d7457d com.android.theme.font.notoserifsource/10066} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{f82dc72 com.google.android.safetycenter.resources/10172} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{c0ec8c3 com.android.internal.display.cutout.emulation.waterfall/10040} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{d491540 com.android.internal.systemui.navbar.transparent/10026} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{c17bc79 com.google.android.connectivity.resources/10189} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{1e4dbe com.android.providers.contacts.auto_generated_rro_product__/10016} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{78b2e1f com.google.android.feedback/10162} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{94a456c com.google.android.printservice.recommendation/10110} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{34ea735 com.google.android.apps.photos/10144} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{f282b84 com.google.android.calendar/10146} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{76d87ca com.google.android.documentsui/10098} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{93e8d3b com.android.systemui.emulation.pixel_3a_xl/10018} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{54c4c58 com.android.systemui.emulation.pixel_6_pro/10063} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{4cf81b1 com.android.systemui.emulation.pixel_7_pro/10054} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{5c45696 com.android.systemui.emulation.pixel_8_pro/10001} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{4fec217 com.google.mainline.telemetry/10151} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{465d604 com.android.carrierconfig.auto_generated_rro_product__/10064} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{1a987ed com.android.providers.partnerbookmarks/10101} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{ae74622 com.android.wallpaper.livepicker/10090} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{c2368b3 com.android.providers.telephony.auto_generated_rro_product__/10062} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{26c4e70 com.android.phone.auto_generated_rro_vendor__/10078} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{2a3b5e9 com.google.mainline.adservices/10136} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{c57a26e com.android.imsserviceentitlement/10117} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{3e1dd0f com.google.android.healthconnect.controller/10177} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{11fe19c com.android.internal.emulation.pixel_2_xl/10013} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{bf8c7a5 com.android.internal.emulation.pixel_3_xl/10056} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{45f777a com.android.internal.emulation.pixel_4_xl/10047} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{5693b2b com.android.internal.emulation.pixel_fold/10003} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{c177b88 com.android.bookmarkprovider/10113} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{d33921 com.google.android.overlay.pixelconfigcommon/10011} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{5dd9146 com.android.systemui.accessibility.accessibilitymenu.auto_generated_rro_product__/10050} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{3be5f07 com.android.systemui.emulation.pixel_3a/10010} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{f6cc834 com.android.systemui.emulation.pixel_4a/10000} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{289465d com.android.systemui.emulation.pixel_6a/10042} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{d17bd2 com.android.systemui.emulation.pixel_7a/10014} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{357e4a3 com.google.android.settings.intelligence/10118} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{3431377 com.google.android.projection.gearhead/10123} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{d2833a0 com.google.android.uwb.resources/10183} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{887bbe4 com.android.cts.ctsshim/10171} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{798eb59 com.google.android.wifi.resources/10174} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{3a7831e com.google.android.wifi.dialog/10175} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{f7a27ff com.google.android.apps.wallpaper/10161} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{d6ce9cc com.google.android.odad/10122} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{663e415 com.android.settings.auto_generated_rro_product__/10032} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{544b32a com.android.internal.systemui.navbar.gestural/10051} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{953451b com.google.android.apps.youtube.music/10156} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{564d6b8 com.android.bluetoothmidiservice/10108} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{fabac91 com.android.storagemanager.auto_generated_rro_product__/10024} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{3d2d7f6 com.google.android.cellbroadcastreceiver/10191} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{cd717f7 com.android.phone.auto_generated_rro_product__/10061} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{eca664 android.auto_generated_rro_product__/10069} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{4cd80cd com.android.internal.systemui.navbar.gestural_narrow_back/10052} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{44c7d82 com.google.android.inputmethod.latin/10145} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{75b3c93 android.auto_generated_rro_vendor__/10075} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{affc4d0 com.google.android.apps.restore/10121} BLOCKED
+I/cr_VariationsUtils( 3672): Failed reading seed file "/data/user/0/com.viceworld.mobile.lite/app_webview/variations_seed_new"
+I/cr_VariationsUtils( 3672): Failed reading seed file "/data/user/0/com.viceworld.mobile.lite/app_webview/variations_seed"
+I/ActivityManager(  549): Start proc 3793:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.viceworld.mobile.lite/org.chromium.content.app.SandboxedProcessService0:0}
+I/cr_WebViewApkApp( 3793): Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+W/chromium( 3672): [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+I/ActivityManager(  549): Start proc 3910:com.google.android.webview:webview_apk/u0a133 for service {com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
+I/ViceWorld( 3672): [ViceTest] ActivityCreated sdk=34
+D/CoreBackPreview(  549): Window{c426842 u0 com.viceworld.mobile.lite/com.viceworld.mobile.lite.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@d5a09fe, mPriority=0, mIsAnimationCallback=false}
+W/ziparchive(  549): Unable to open '/data/app/~~rAvc0HWykE_7ZnDCuqOWJw==/com.viceworld.mobile.lite-iZko9uL8OzMziwr7DBX-HA==/base.dm': No such file or directory
+I/ActivityTaskManager(  549): Displayed com.viceworld.mobile.lite/.MainActivity for user 0: +3s806ms
+W/InputManager-JNI(  549): Input channel object '5cdeca4 Splash Screen com.viceworld.mobile.lite (client)' was disposed without first being removed with the input manager!
+D/CoreBackPreview(  549): Window{5cdeca4 u0 Splash Screen com.viceworld.mobile.lite EXITING}: Setting back callback null
+I/ViceWorld( 3672): [ViceTest] WebViewBounds x=0 y=0 w=1920 h=1017
+I/ImeTracker(  549): com.viceworld.mobile.lite:ca0b8d96: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+I/ImeTracker(  549): com.viceworld.mobile.lite:ca0b8d96: onCancelled at PHASE_SERVER_SHOULD_HIDE
+W/cr_AWNetworkFetcherTask( 3910): 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:48)
+I/GoogleInputMethodService( 1674): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.viceworld.mobile.lite fieldId=0 fieldName=null extras=null}, false)
+I/ViceWorld( 3672): [ViceTest] WebViewBounds x=0 y=0 w=1920 h=1080
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{e886077 com.google.android.googlequicksearchbox/10132} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{ff2119c com.android.camera2/10142} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{f653829 com.google.android.gm/10140} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{61737a5 com.google.android.rkpdapp/10186} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{8edff09 com.google.android.contacts/10154} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{953451b com.google.android.apps.youtube.music/10156} BLOCKED
+I/ViceWorld( 3672): [ViceTest] MainMenuShown hasSave=0
+I/ViceWorld( 3672): [ViceTest] Ready version=0.2.0 pieces=2026 size=732x412 ratio=2.625
+I/chromium( 3793): [INFO:audio_latency.cc(179)] audioHardwareBufferSize = 4360
+I/ViceWorld( 3672): [ViceTest] Audio state=running music=1 sfx=1
+I/ViceWorld( 3672): [ViceTest] MenuButtons main new=454,427 quit=454,556 music=270,680 sfx=638,680
+I/ViceWorld( 3672): [ViceTest] Audio level=0.039
+I/AiAiEcho( 1750): AppFetcherImplV2 updateApps package:[com.viceworld.mobile.lite], userId:[0], reason:[package is added.].
+I/AiAiEcho( 1750): AppFetcherImpl onPackageChanged com.viceworld.mobile.lite.
+I/AiAiEcho( 1750): AppIndexer Package:[com.viceworld.mobile.lite] UserProfile:[0] Enabled:[true].
+I/AiAiEcho( 1750): AppFetcherImplV2 updateApps package:[com.viceworld.mobile.lite], userId:[0], reason:[package is updated.].
+I/BlockstoreStorage( 1582): Clearing Blockstore Data for package com.viceworld.mobile.lite [CONTEXT service_id=258 ]
+I/FontLog ( 1521): Package com.viceworld.mobile.lite has no metadata [CONTEXT service_id=132 ]
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{579fbdd com.google.android.gm/10140} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{b2f629b com.google.android.settings.intelligence/10118} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{7b2c611 com.google.android.settings.intelligence/10118} BLOCKED
+I/GoogleInputMethodService( 1674): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.viceworld.mobile.lite fieldId=0 fieldName=null extras=null}, false)
+I/ViceWorld( 3672): [ViceTest] Npc cars=14 peds=26 police=0 level=2
+I/ViceWorld( 3672): [ViceTest] SessionStarted continue=0 money=0
+I/ViceWorld( 3672): [ViceTest] Saved money=0 inCar=0 car=-350,-2200 player=-1200,-2200 wanted=0
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{da0f1cb com.google.android.googlequicksearchbox/10132} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{534fda8 com.google.android.gm/10140} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{4c960c1 com.google.android.devicelockcontroller/10188} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{b7f3066 com.google.android.rkpdapp/10186} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{1a65d99 com.google.android.projection.gearhead/10123} BLOCKED
+I/Launcher.IconCache( 3743): Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.viceworld.mobile.lite/com.viceworld.mobile.lite.MainActivity}
+I/ViceWorld( 3672): [ViceTest] Controls stick=260,831 radius=150 pause=371,75 map=170,170 jump=1771,881 sprint=1561,941 interact=1761,606 gas=1771,856 brake=1521,931 handbrake=1511,701 camera=1821,340 exit=1661,340
+I/ViceWorld( 3672): [ViceTest] MapOpened
+I/ViceWorld( 3672): [ViceTest] MapButtons close=1739,988 city=452,32;1469,1049
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{d049d5e com.google.android.youtube/10139} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{79dd53f com.google.android.apps.messaging/10131} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{d32dbdd com.google.android.apps.maps/10152} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{2e72e0c com.google.android.contacts/10154} BLOCKED
+I/ViceWorld( 3672): [ViceTest] Waypoint x=14800 y=11055
+I/ViceWorld( 3672): [ViceTest] MapButtons clear=1739,851 close=1739,988 city=452,32;1469,1049
+I/ViceWorld( 3672): [ViceTest] MapClosed
+I/ViceWorld( 3672): [ViceTest] Saved money=0 inCar=0 car=-350,-2200 player=-1200,-2200 wanted=0
+I/ViceWorld( 3672): [ViceTest] Controls stick=260,831 radius=150 pause=371,75 map=170,170 jump=1771,881 sprint=1561,941 interact=1761,606 gas=1771,856 brake=1521,931 handbrake=1511,701 camera=1821,340 exit=1661,340
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{40ce162 com.google.android.apps.messaging/10131} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{9f402f3 com.google.android.as/10128} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{bd7bb0 com.google.android.contacts/10154} BLOCKED
+I/cr_CronetUrlRequestContext( 4740): destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@6279eff
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{a46adf8 com.google.android.googlequicksearchbox/10132} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{ee9d2d1 com.google.android.gm/10140} BLOCKED
+I/ViceWorld( 3672): [ViceTest] Npc cars=14 peds=26 police=0 level=2
+I/ViceWorld( 3672): [ViceTest] Perf fps=6 scale=1.00 canvas=1281x721 density=2 drawn=6/0/8
+I/ViceWorld( 3672): [ViceTest] Interaction BİN
+I/ViceWorld( 3672): [ViceTest] EnteredVehicle
+I/ViceWorld( 3672): [ViceTest] Npc cars=14 peds=26 police=0 level=2
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{9abf03 com.google.android.apps.messaging/10131} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{6242525 com.google.android.settings.intelligence/10118} BLOCKED
+I/ViceWorld( 3672): [ViceTest] Perf fps=4 scale=0.61 canvas=787x443 density=2 drawn=2/0/6
+I/ViceWorld( 3672): [ViceTest] Density level=1 fps=4
+I/ViceWorld( 3672): [ViceTest] Npc cars=10 peds=18 police=0 level=1
+I/ViceWorld( 3672): [ViceTest] Density level=0 fps=4
+I/ViceWorld( 3672): [ViceTest] Paused
+I/ViceWorld( 3672): [ViceTest] Saved money=0 inCar=1 car=-350,694 player=-350,694 wanted=0
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{bfedad1 com.google.android.as/10128} BLOCKED
+I/ViceWorld( 3672): [ViceTest] MenuButtons pause resume=961,289 map=961,418 save=961,547 main=961,676 music=777,799 sfx=1145,799
+I/ViceWorld( 3672): [ViceTest] Settings music=0 sfx=1
+I/ViceWorld( 3672): [ViceTest] Resumed
+I/ViceWorld( 3672): [ViceTest] Controls stick=260,831 radius=150 pause=371,75 map=170,170 jump=1771,881 sprint=1561,941 interact=1761,606 gas=1771,856 brake=1521,931 handbrake=1511,701 camera=1821,340 exit=1661,340
+W/ActivityTaskManager(  549): Activity top resumed state loss timeout for ActivityRecord{ba5799f u0 com.viceworld.mobile.lite/.MainActivity t8}
+I/ViceWorld( 3672): [ViceTest] Paused
+I/ViceWorld( 3672): [ViceTest] Saved money=0 inCar=1 car=-350,694 player=-350,694 wanted=0
+I/ViceWorld( 3672): [ViceTest] Saved money=0 inCar=1 car=-350,694 player=-350,694 wanted=0
+V/WindowManager(  549):     info={id=9 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{e4bc854 Task{c3821c2 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0x5f7d15a sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0 endFixedRotation=0},{WCT{RemoteToken{9774c66 Task{e746b81 #8 type=standard A=10192:com.viceworld.mobile.lite}}} m=TO_BACK f=NONE leash=Surface(name=Task=8)/@0xfa7d5af sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=Surface(name=WallpaperWindowToken{7561cb3 token=android.os.Binder@5244a22})/@0x41c1934 - rotation-leash)/@0xb2e2f2c sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1080, 1920) d=0 r=1->0:-1}]}
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{5b8f5c1 com.google.android.googlequicksearchbox/10132} BLOCKED
+I/GoogleInputMethodService( 1674): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.viceworld.mobile.lite fieldId=0 fieldName=null extras=null}, true)
+I/ActivityTaskManager(  549): START u0 {flg=0x10000000 cmp=com.viceworld.mobile.lite/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=2
+V/WindowManagerShell(  914): Transition requested: android.os.BinderProxy@595c04e TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.viceworld.mobile.lite/.MainActivity } baseActivity=ComponentInfo{com.viceworld.mobile.lite/com.viceworld.mobile.lite.MainActivity} topActivity=ComponentInfo{com.viceworld.mobile.lite/com.viceworld.mobile.lite.MainActivity} origActivity=null realActivity=ComponentInfo{com.viceworld.mobile.lite/com.viceworld.mobile.lite.MainActivity} numActivities=1 lastActiveTime=122968 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@baed56f} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{152e27c com.viceworld.mobile.lite.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+D/WindowManagerShell(  914): onActivityRestartAttempt: ComponentInfo{com.viceworld.mobile.lite/com.viceworld.mobile.lite.MainActivity}
+W/ziparchive(  549): Unable to open '/data/app/~~rAvc0HWykE_7ZnDCuqOWJw==/com.viceworld.mobile.lite-iZko9uL8OzMziwr7DBX-HA==/base.dm': No such file or directory
+V/WindowManager(  549): Sent Transition #11 createdAt=12-01 02:21:25.193 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.viceworld.mobile.lite/.MainActivity } baseActivity=ComponentInfo{com.viceworld.mobile.lite/com.viceworld.mobile.lite.MainActivity} topActivity=ComponentInfo{com.viceworld.mobile.lite/com.viceworld.mobile.lite.MainActivity} origActivity=null realActivity=ComponentInfo{com.viceworld.mobile.lite/com.viceworld.mobile.lite.MainActivity} numActivities=1 lastActiveTime=122968 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{9774c66 Task{e746b81 #8 type=standard A=10192:com.viceworld.mobile.lite}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{df6cba7 com.viceworld.mobile.lite.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+V/WindowManager(  549):     info={id=11 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{9774c66 Task{e746b81 #8 type=standard A=10192:com.viceworld.mobile.lite}}} m=TO_FRONT f=MOVE_TO_TOP leash=Surface(name=Task=8)/@0xfa7d5af sb=Rect(0, 0 - 1080, 1920) eb=Rect(0, 0 - 1080, 1920) d=0 endFixedRotation=1},{WCT{RemoteToken{e4bc854 Task{c3821c2 #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x5f7d15a sb=Rect(0, 0 - 1080, 1920) eb=Rect(0, 0 - 1080, 1920) d=0}]}
+I/ImeTracker(  549): com.viceworld.mobile.lite:688a30e1: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+I/ImeTracker(  549): com.viceworld.mobile.lite:688a30e1: onCancelled at PHASE_SERVER_SHOULD_HIDE
+I/GoogleInputMethodService( 1674): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.viceworld.mobile.lite fieldId=0 fieldName=null extras=null}, false)
+I/AppsFilter(  549): interaction: PackageSetting{bcf25aa com.viceworld.mobile.lite/10192} -> PackageSetting{5b425e1 com.google.android.contacts/10154} BLOCKED
+I/ViceWorld( 3672): [ViceTest] MenuButtons pause resume=961,289 map=961,418 save=961,547 main=961,676 music=777,799 sfx=1145,799
+V/WindowManager(  549):     info={id=12 t=CHANGE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{9774c66 Task{e746b81 #8 type=standard A=10192:com.viceworld.mobile.lite}}} m=CHANGE f=NONE p=WCT{RemoteToken{a732987 DefaultTaskDisplayArea@227150939}} leash=Surface(name=Task=8)/@0xfa7d5af sb=Rect(0, 0 - 1080, 1920) eb=Rect(0, 0 - 1920, 1080) d=0 r=0->1:0},{WCT{RemoteToken{a732987 DefaultTaskDisplayArea@227150939}} m=CHANGE f=NONE p=WCT{RemoteToken{f1a00b4 Display{#0 state=ON size=1920x1080 ROTATION_90}}} leash=Surface(name=DefaultTaskDisplayArea)/@0xa74dd05 sb=Rect(0, 0 - 1080, 1920) eb=Rect(0, 0 - 1920, 1080) d=0 r=0->1:-1},{WCT{RemoteToken{f1a00b4 Display{#0 state=ON size=1920x1080 ROTATION_90}}} m=CHANGE f=IS_DISPLAY leash=Surface(name=WindowedMagnification:0:31)/@0xcc845fe sb=Rect(0, 0 - 1080, 1920) eb=Rect(0, 0 - 1920, 1080) d=0 r=0->1:3}]}
+I/ViceWorld( 3672): [ViceTest] Resumed
+I/ViceWorld( 3672): [ViceTest] Controls stick=260,831 radius=150 pause=371,75 map=170,170 jump=1771,881 sprint=1561,941 interact=1761,606 gas=1771,856 brake=1521,931 handbrake=1511,701 camera=1821,340 exit=1661,340
+I/ViceWorld( 3672): [ViceTest] Npc cars=6 peds=12 police=0 level=0
+I/ViceWorld( 3672): [ViceTest] Perf fps=5 scale=0.52 canvas=669x376 density=0 drawn=1/0/5
+I/ViceWorld( 3672): [ViceTest] Paused
+I/ViceWorld( 3672): [ViceTest] Saved money=0 inCar=1 car=-350,694 player=-350,694 wanted=0
+I/ViceWorld( 3672): [ViceTest] MenuButtons pause resume=961,289 map=961,418 save=961,547 main=961,676 music=777,799 sfx=1145,799
+I/ActivityManager(  549): Force stopping com.viceworld.mobile.lite appid=10192 user=0: from pid 6248
+I/ActivityManager(  549): Killing 3672:com.viceworld.mobile.lite/u0a192 (adj 0): stop com.viceworld.mobile.lite due to from pid 6248
+I/AndroidRuntime( 3793): VM exiting with result code 0, cleanup skipped.
+I/ActivityManager(  549): Killing 3793:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i0 (adj 0): isolated not needed
+W/ActivityTaskManager(  549): Force removing ActivityRecord{ba5799f u0 com.viceworld.mobile.lite/.MainActivity t8 f}}: app died, no saved state
+V/WindowManagerShell(  914): Transition requested: android.os.BinderProxy@c7a13f TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=com.viceworld.mobile.lite/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{com.viceworld.mobile.lite/com.viceworld.mobile.lite.MainActivity} numActivities=0 lastActiveTime=127929 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@ddb0a0c} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+W/WindowManager(  549): Failed to deliver inset control state change to w=Window{c426842 u0 com.viceworld.mobile.lite/com.viceworld.mobile.lite.MainActivity}
+I/ImeTracker(  549): com.viceworld.mobile.lite:83359633: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
+I/ImeTracker(  549): com.viceworld.mobile.lite:83359633: onCancelled at PHASE_SERVER_SHOULD_HIDE
+I/WindowManager(  549): WIN DEATH: Window{c426842 u0 com.viceworld.mobile.lite/com.viceworld.mobile.lite.MainActivity}
+W/InputManager-JNI(  549): Input channel object 'c426842 com.viceworld.mobile.lite/com.viceworld.mobile.lite.MainActivity (client)' was disposed without first being removed with the input manager!
+V/ActivityManager(  549): Got obituary of 3672:com.viceworld.mobile.lite
+D/CarrierSvcBindHelper( 1145): onHandleForceStop: [com.viceworld.mobile.lite]
+V/WindowManager(  549): Sent Transition #13 createdAt=12-01 02:21:36.994 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=com.viceworld.mobile.lite/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{com.viceworld.mobile.lite/com.viceworld.mobile.lite.MainActivity} numActivities=0 lastActiveTime=127929 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{9774c66 Task{e746b81 #8 type=standard A=10192:com.viceworld.mobile.lite}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+V/WindowManager(  549):     info={id=13 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{9774c66 Task{e746b81 #8 type=standard A=10192:com.viceworld.mobile.lite}}} m=CLOSE f=NONE leash=Surface(name=Task=8)/@0xfa7d5af sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0},{WCT{RemoteToken{e4bc854 Task{c3821c2 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x5f7d15a sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0 endFixedRotation=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=Surface(name=WallpaperWindowToken{7561cb3 token=android.os.Binder@5244a22})/@0x41c1934 - rotation-leash)/@0x725bdbc sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1080, 1920) d=0 r=1->0:-1}]}
+W/WindowManager(  549): Failed to deliver inset control state change to w=Window{c426842 u0 com.viceworld.mobile.lite/com.viceworld.mobile.lite.MainActivity EXITING}
+W/WindowManager(  549): Exception thrown during dispatchAppVisibility Window{c426842 u0 com.viceworld.mobile.lite/com.viceworld.mobile.lite.MainActivity EXITING}
+V/SplashScreenExceptionList(  549): SplashScreen checking exception for package com.viceworld.mobile.lite (target sdk:34) -> false
+I/ActivityTaskManager(  549): START u0 {flg=0x10000000 cmp=com.viceworld.mobile.lite/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+V/WindowManagerShell(  914): Transition requested: android.os.BinderProxy@67735a7 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=9 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.viceworld.mobile.lite/.MainActivity } baseActivity=ComponentInfo{com.viceworld.mobile.lite/com.viceworld.mobile.lite.MainActivity} topActivity=ComponentInfo{com.viceworld.mobile.lite/com.viceworld.mobile.lite.MainActivity} origActivity=null realActivity=ComponentInfo{com.viceworld.mobile.lite/com.viceworld.mobile.lite.MainActivity} numActivities=1 lastActiveTime=142367 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@944ea54} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{2b58dfd com.viceworld.mobile.lite.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+I/ActivityManager(  549): Start proc 6326:com.viceworld.mobile.lite/u0a192 for next-top-activity {com.viceworld.mobile.lite/com.viceworld.mobile.lite.MainActivity}
+D/CoreBackPreview(  549): Window{90c5b07 u0 Splash Screen com.viceworld.mobile.lite}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@1170759, mPriority=0, mIsAnimationCallback=false}
+V/WindowManager(  549): Sent Transition #15 createdAt=12-01 02:21:40.137 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=9 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.viceworld.mobile.lite/.MainActivity } baseActivity=ComponentInfo{com.viceworld.mobile.lite/com.viceworld.mobile.lite.MainActivity} topActivity=ComponentInfo{com.viceworld.mobile.lite/com.viceworld.mobile.lite.MainActivity} origActivity=null realActivity=ComponentInfo{com.viceworld.mobile.lite/com.viceworld.mobile.lite.MainActivity} numActivities=1 lastActiveTime=142367 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{fa7c015 Task{789237a #9 type=standard A=10192:com.viceworld.mobile.lite}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{c315f2a com.viceworld.mobile.lite.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+V/WindowManager(  549):     info={id=15 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{fa7c015 Task{789237a #9 type=standard A=10192:com.viceworld.mobile.lite}}} m=OPEN f=NONE leash=Surface(name=Task=9)/@0x90ba3ff sb=Rect(0, 0 - 1080, 1920) eb=Rect(0, 0 - 1080, 1920) d=0 endFixedRotation=1},{WCT{RemoteToken{e4bc854 Task{c3821c2 #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x5f7d15a sb=Rect(0, 0 - 1080, 1920) eb=Rect(0, 0 - 1080, 1920) d=0}]}
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{8fb78c9 com.google.android.contacts/10154} BLOCKED
+W/ziparchive( 6326): Unable to open '/data/app/~~rAvc0HWykE_7ZnDCuqOWJw==/com.viceworld.mobile.lite-iZko9uL8OzMziwr7DBX-HA==/base.dm': No such file or directory
+W/ziparchive( 6326): Unable to open '/data/app/~~rAvc0HWykE_7ZnDCuqOWJw==/com.viceworld.mobile.lite-iZko9uL8OzMziwr7DBX-HA==/base.dm': No such file or directory
+D/nativeloader( 6326): Configuring clns-6 for other apk /data/app/~~rAvc0HWykE_7ZnDCuqOWJw==/com.viceworld.mobile.lite-iZko9uL8OzMziwr7DBX-HA==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~rAvc0HWykE_7ZnDCuqOWJw==/com.viceworld.mobile.lite-iZko9uL8OzMziwr7DBX-HA==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.viceworld.mobile.lite
+V/GraphicsEnvironment( 6326): ANGLE GameManagerService for com.viceworld.mobile.lite: false
+V/GraphicsEnvironment( 6326): com.viceworld.mobile.lite is not listed in per-application setting
+V/WindowManager(  549):     info={id=16 t=CHANGE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{fa7c015 Task{789237a #9 type=standard A=10192:com.viceworld.mobile.lite}}} m=CHANGE f=NONE p=WCT{RemoteToken{a732987 DefaultTaskDisplayArea@227150939}} leash=Surface(name=Task=9)/@0x90ba3ff sb=Rect(0, 0 - 1080, 1920) eb=Rect(0, 0 - 1920, 1080) d=0 r=0->1:-1},{WCT{RemoteToken{a732987 DefaultTaskDisplayArea@227150939}} m=CHANGE f=NONE p=WCT{RemoteToken{f1a00b4 Display{#0 state=ON size=1920x1080 ROTATION_90}}} leash=Surface(name=DefaultTaskDisplayArea)/@0xa74dd05 sb=Rect(0, 0 - 1080, 1920) eb=Rect(0, 0 - 1920, 1080) d=0 r=0->1:-1},{WCT{RemoteToken{f1a00b4 Display{#0 state=ON size=1920x1080 ROTATION_90}}} m=CHANGE f=IS_DISPLAY leash=Surface(name=WindowedMagnification:0:31)/@0xcc845fe sb=Rect(0, 0 - 1080, 1920) eb=Rect(0, 0 - 1920, 1080) d=0 r=0->1:3}]}
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{29059b com.android.cts.priv.ctsshim/10170} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{d049d5e com.google.android.youtube/10139} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{424a111 com.android.internal.display.cutout.emulation.corner/10034} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{d1f276 com.android.internal.display.cutout.emulation.double/10048} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{5b8f5c1 com.google.android.googlequicksearchbox/10132} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{7f84e4 com.google.android.onetimeinitializer/10125} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{d213d4d com.google.android.ext.shared/10100} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{e62c002 com.android.internal.systemui.navbar.gestural_wide_back/10004} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{a188d13 com.android.virtualmachine.res/10179} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{7220b50 com.google.android.federatedcompute/10180} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{8d16149 com.android.managedprovisioning.auto_generated_rro_product__/10021} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{440da4e com.android.carrierconfig.auto_generated_rro_vendor__/10077} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{874e76f com.android.systemui.emulation.pixel_3_xl/10033} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{7248c7c com.android.systemui.emulation.pixel_4_xl/10059} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{145c905 com.android.systemui.emulation.pixel_fold/10006} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{cd44d5a com.android.simappdialog.auto_generated_rro_product__/10028} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{3928b8b com.android.htmlviewer/10114} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{46bf468 com.google.android.health.connect.backuprestore/10178} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{6def081 com.android.systemui.auto_generated_rro_product__/10031} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{9abf03 com.google.android.apps.messaging/10131} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{59c5567 com.google.android.soundpicker/10137} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{a3fef14 com.google.android.marvin.talkbackoverlay/10076} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{58913bd com.google.android.configupdater/10129} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{8f2db2 com.android.internal.emulation.pixel_3a_xl/10044} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{68ee103 com.android.internal.emulation.pixel_6_pro/10015} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{eb6e880 com.android.internal.emulation.pixel_7_pro/10022} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{1b82eb9 com.android.internal.emulation.pixel_8_pro/10058} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{5be72fe com.android.internal.emulation.pixel_3a/10053} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{7948a5f com.android.internal.emulation.pixel_4a/10008} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{e20cac com.android.internal.emulation.pixel_6a/10020} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{923fd75 com.android.internal.emulation.pixel_7a/10030} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{90ac10a com.google.android.overlay.googlewebview/10049} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{8216d7b com.google.android.hotspot2.osulogin/10176} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{db94798 com.android.simappdialog/10112} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{343fbf1 com.android.internal.display.cutout.emulation.hole/10073} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{81be3d6 com.android.internal.display.cutout.emulation.tall/10065} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{cf6657 com.android.internal.systemui.navbar.threebutton/10068} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{ff2119c com.android.camera2/10142} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{d8b662d com.android.systemui.auto_generated_rro_vendor__/10079} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{14a6762 com.google.android.deskclock/10153} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{ffa10f3 com.android.internal.systemui.navbar.twobutton/10017} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{bfedad1 com.google.android.as/10128} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{ee9d2d1 com.google.android.gm/10140} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{deb97ae com.android.internal.systemui.navbar.gestural_extra_wide_back/10045} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{41ac94f com.android.systemui.emulation.pixel_3/10012} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{ad7f8dc com.android.systemui.emulation.pixel_4/10037} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{1f02de5 com.android.systemui.emulation.pixel_5/10071} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{55d80ba com.android.systemui.emulation.pixel_6/10074} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{fe4ab6b com.android.systemui.emulation.pixel_7/10072} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{59c6c8 com.android.systemui.emulation.pixel_8/10070} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{77ac361 com.android.nfc.auto_generated_rro_product__/10025} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{4d2ee86 com.android.printspooler/10104} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{4209347 com.android.emergency.auto_generated_rro_product__/10038} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{ea88774 com.google.android.connectivity.resources.goldfish.overlay/10080} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{ebf349d com.android.dreams.basic/10103} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{7df6d12 com.google.android.networkstack.tethering.emulator/10019} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{b491ce3 com.android.providers.settings.auto_generated_rro_product__/10002} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{f80a6e0 com.google.android.as.oss/10120} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{ddf7d99 com.android.traceur.auto_generated_rro_product__/10023} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{4c960c1 com.google.android.devicelockcontroller/10188} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{2e6a43f com.google.android.dialer/10130} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{9f9510c com.android.internal.emulation.pixel_3/10046} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{1215a55 com.android.internal.emulation.pixel_4/10060} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{7778c6a com.android.internal.emulation.pixel_5/10027} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{eab455b com.android.internal.emulation.pixel_6/10041} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{d7071f8 com.android.internal.emulation.pixel_7/10067} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{96a46d1 com.android.internal.emulation.pixel_8/10036} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{a7a0536 com.google.android.captiveportallogin/10115} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{14edc37 com.android.musicfx/10089} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{f36b5a4 com.google.android.apps.docs/10155} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{d32dbdd com.google.android.apps.maps/10152} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{67b7f0d com.google.android.modulemetadata/10147} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{4593ec2 com.google.android.markup/10135} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{72b04d3 com.android.providers.settings.auto_generated_rro_vendor__/10081} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{b7f3066 com.google.android.rkpdapp/10186} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{8fb78c9 com.google.android.contacts/10154} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{b00850e com.android.server.telecom.auto_generated_rro_product__/10029} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{e971b2f com.google.android.overlay.googleconfig/10055} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{5f9153c com.android.chrome/10150} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{7ee82c5 com.android.bips.auto_generated_rro_product__/10035} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{5c3e41a com.google.android.apps.customization.pixel/10143} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{a043b4b com.google.android.tag/10082} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{4e04928 com.google.android.overlay.permissioncontroller/10009} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{6b98641 com.google.android.partnersetup/10124} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{b2c27e6 com.google.android.apps.wallpaper.nexus/10141} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{7d94127 com.google.android.apps.nexuslauncher/10169} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{484cfd4 com.google.android.nearby.halfsheet/10190} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{5d7457d com.android.theme.font.notoserifsource/10066} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{f82dc72 com.google.android.safetycenter.resources/10172} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{c0ec8c3 com.android.internal.display.cutout.emulation.waterfall/10040} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{d491540 com.android.internal.systemui.navbar.transparent/10026} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{c17bc79 com.google.android.connectivity.resources/10189} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{1e4dbe com.android.providers.contacts.auto_generated_rro_product__/10016} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{78b2e1f com.google.android.feedback/10162} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{94a456c com.google.android.printservice.recommendation/10110} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{34ea735 com.google.android.apps.photos/10144} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{f282b84 com.google.android.calendar/10146} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{76d87ca com.google.android.documentsui/10098} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{93e8d3b com.android.systemui.emulation.pixel_3a_xl/10018} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{54c4c58 com.android.systemui.emulation.pixel_6_pro/10063} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{4cf81b1 com.android.systemui.emulation.pixel_7_pro/10054} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{5c45696 com.android.systemui.emulation.pixel_8_pro/10001} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{4fec217 com.google.mainline.telemetry/10151} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{465d604 com.android.carrierconfig.auto_generated_rro_product__/10064} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{1a987ed com.android.providers.partnerbookmarks/10101} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{ae74622 com.android.wallpaper.livepicker/10090} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{c2368b3 com.android.providers.telephony.auto_generated_rro_product__/10062} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{26c4e70 com.android.phone.auto_generated_rro_vendor__/10078} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{2a3b5e9 com.google.mainline.adservices/10136} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{c57a26e com.android.imsserviceentitlement/10117} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{3e1dd0f com.google.android.healthconnect.controller/10177} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{11fe19c com.android.internal.emulation.pixel_2_xl/10013} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{bf8c7a5 com.android.internal.emulation.pixel_3_xl/10056} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{45f777a com.android.internal.emulation.pixel_4_xl/10047} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{5693b2b com.android.internal.emulation.pixel_fold/10003} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{c177b88 com.android.bookmarkprovider/10113} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{d33921 com.google.android.overlay.pixelconfigcommon/10011} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{5dd9146 com.android.systemui.accessibility.accessibilitymenu.auto_generated_rro_product__/10050} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{3be5f07 com.android.systemui.emulation.pixel_3a/10010} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{f6cc834 com.android.systemui.emulation.pixel_4a/10000} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{289465d com.android.systemui.emulation.pixel_6a/10042} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{d17bd2 com.android.systemui.emulation.pixel_7a/10014} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{6242525 com.google.android.settings.intelligence/10118} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{1a65d99 com.google.android.projection.gearhead/10123} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{d2833a0 com.google.android.uwb.resources/10183} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{887bbe4 com.android.cts.ctsshim/10171} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{798eb59 com.google.android.wifi.resources/10174} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{3a7831e com.google.android.wifi.dialog/10175} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{f7a27ff com.google.android.apps.wallpaper/10161} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{d6ce9cc com.google.android.odad/10122} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{663e415 com.android.settings.auto_generated_rro_product__/10032} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{544b32a com.android.internal.systemui.navbar.gestural/10051} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{953451b com.google.android.apps.youtube.music/10156} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{564d6b8 com.android.bluetoothmidiservice/10108} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{fabac91 com.android.storagemanager.auto_generated_rro_product__/10024} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{3d2d7f6 com.google.android.cellbroadcastreceiver/10191} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{cd717f7 com.android.phone.auto_generated_rro_product__/10061} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{eca664 android.auto_generated_rro_product__/10069} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{4cd80cd com.android.internal.systemui.navbar.gestural_narrow_back/10052} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{44c7d82 com.google.android.inputmethod.latin/10145} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{75b3c93 android.auto_generated_rro_vendor__/10075} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{affc4d0 com.google.android.apps.restore/10121} BLOCKED
+I/ActivityManager(  549): Start proc 6362:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {com.viceworld.mobile.lite/org.chromium.content.app.SandboxedProcessService0:0}
+W/chromium( 6326): [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+I/cr_WebViewApkApp( 6362): Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+I/ViceWorld( 6326): [ViceTest] ActivityCreated sdk=34
+D/CoreBackPreview(  549): Window{94a01ac u0 com.viceworld.mobile.lite/com.viceworld.mobile.lite.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@36884ae, mPriority=0, mIsAnimationCallback=false}
+W/ziparchive(  549): Unable to open '/data/app/~~rAvc0HWykE_7ZnDCuqOWJw==/com.viceworld.mobile.lite-iZko9uL8OzMziwr7DBX-HA==/base.dm': No such file or directory
+I/ActivityTaskManager(  549): Displayed com.viceworld.mobile.lite/.MainActivity for user 0: +2s235ms
+W/InputManager-JNI(  549): Input channel object '90c5b07 Splash Screen com.viceworld.mobile.lite (client)' was disposed without first being removed with the input manager!
+D/CoreBackPreview(  549): Window{90c5b07 u0 Splash Screen com.viceworld.mobile.lite EXITING}: Setting back callback null
+I/ViceWorld( 6326): [ViceTest] WebViewBounds x=0 y=0 w=1920 h=1017
+I/ImeTracker(  549): com.viceworld.mobile.lite:fdf6ef70: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+I/ImeTracker(  549): com.viceworld.mobile.lite:fdf6ef70: onCancelled at PHASE_SERVER_SHOULD_HIDE
+I/GoogleInputMethodService( 1674): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.viceworld.mobile.lite fieldId=0 fieldName=null extras=null}, false)
+I/ViceWorld( 6326): [ViceTest] WebViewBounds x=0 y=0 w=1920 h=1080
+I/ViceWorld( 6326): [ViceTest] MainMenuShown hasSave=1
+I/ViceWorld( 6326): [ViceTest] Ready version=0.2.0 pieces=2026 size=732x412 ratio=2.625
+I/chromium( 6362): [INFO:audio_latency.cc(179)] audioHardwareBufferSize = 4360
+I/ViceWorld( 6326): [ViceTest] Audio state=running music=0 sfx=1
+I/ViceWorld( 6326): [ViceTest] MenuButtons main continue=454,363 new=454,492 quit=454,620 music=270,744 sfx=638,744
+I/ViceWorld( 6326): [ViceTest] EnteredVehicle
+I/ViceWorld( 6326): [ViceTest] Npc cars=14 peds=26 police=0 level=2
+I/ViceWorld( 6326): [ViceTest] SessionStarted continue=1 money=0 x=-350 y=694
+I/ViceWorld( 6326): [ViceTest] Controls stick=260,831 radius=150 pause=371,75 map=170,170 jump=1771,881 sprint=1561,941 interact=1761,606 gas=1771,856 brake=1521,931 handbrake=1511,701 camera=1821,340 exit=1661,340
+I/ViceWorld( 6326): [ViceTest] Audio level=0.042
+I/GoogleInputMethodService( 1674): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.viceworld.mobile.lite fieldId=0 fieldName=null extras=null}, false)
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{92f27c7 com.google.android.contacts/10154} BLOCKED
+E/FrameTracker( 6326): force finish cuj, time out: J<IME_INSETS_ANIMATION::1@0@com.viceworld.mobile.lite>
+I/ViceWorld( 6326): [ViceTest] Paused
+I/ViceWorld( 6326): [ViceTest] Saved money=0 inCar=1 car=-350,694 player=-350,694 wanted=0
+I/ViceWorld( 6326): [ViceTest] MenuButtons pause resume=961,308 map=961,437 save=961,566 main=961,695 music=777,819 sfx=1145,819
+I/ViceWorld( 6326): [ViceTest] Resumed
+I/ViceWorld( 6326): [ViceTest] Controls stick=260,831 radius=150 pause=371,75 map=170,170 jump=1771,881 sprint=1561,941 interact=1761,606 gas=1771,856 brake=1521,931 handbrake=1511,701 camera=1821,340 exit=1661,340
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{aef6fed com.google.android.contacts/10154} BLOCKED
+I/ViceWorld( 6326): [ViceTest] ExitedVehicle
+I/ViceWorld( 6326): [ViceTest] Interaction BİN
+I/ViceWorld( 6326): [ViceTest] Perf fps=3 scale=1.00 canvas=1281x721 density=2 drawn=6/0/14
+I/ViceWorld( 6326): [ViceTest] Npc cars=14 peds=26 police=0 level=2
+E/cr_CronetUrlRequestContext( 1892): 	at org.chromium.net.impl.r.run(PG:5)
+I/ViceWorld( 6326): [ViceTest] Paused
+I/ViceWorld( 6326): [ViceTest] Saved money=0 inCar=0 car=-350,694 player=-120,694 wanted=0
+I/ViceWorld( 6326): [ViceTest] MenuButtons pause resume=961,289 map=961,418 save=961,547 main=961,676 music=777,799 sfx=1145,799
+D/SharedPreferencesImpl( 6326): Time required to fsync /data/user/0/com.viceworld.mobile.lite/shared_prefs/viceworld.xml: [<1: 0, <2: 1, <4: 0, <8: 0, <16: 0, <32: 0, <64: 0, <128: 0, <256: 0, <512: 1, <1024: 0, <2048: 0, <4096: 0, <8192: 0, <16384: 0, >=16384: 0]
+I/ViceWorld( 6326): [ViceTest] Settings music=1 sfx=1
+I/AppsFilter(  549): interaction: PackageSetting{6cfd0d0 com.viceworld.mobile.lite/10192} -> PackageSetting{9b9d2f com.google.android.contacts/10154} BLOCKED
+I/ViceWorld( 6326): [ViceTest] Saved money=0 inCar=0 car=-350,694 player=-120,694 wanted=0
+I/ViceWorld( 6326): [ViceTest] SessionEnded
+I/ViceWorld( 6326): [ViceTest] MainMenuShown hasSave=1
+I/ViceWorld( 6326): [ViceTest] MenuButtons main continue=454,363 new=454,492 quit=454,620 music=270,744 sfx=638,744
+V/WindowManagerShell(  914): Transition requested: android.os.BinderProxy@278c18c TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=9 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=com.viceworld.mobile.lite/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{com.viceworld.mobile.lite/com.viceworld.mobile.lite.MainActivity} numActivities=0 lastActiveTime=142699 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@6ab40d5} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+V/WindowManager(  549): Sent Transition #17 createdAt=12-01 02:22:24.470 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=9 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=com.viceworld.mobile.lite/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{com.viceworld.mobile.lite/com.viceworld.mobile.lite.MainActivity} numActivities=0 lastActiveTime=142699 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{fa7c015 Task{789237a #9 type=standard A=10192:com.viceworld.mobile.lite}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+V/WindowManager(  549):     info={id=17 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{e4bc854 Task{c3821c2 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x5f7d15a sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0 endFixedRotation=0},{WCT{RemoteToken{fa7c015 Task{789237a #9 type=standard A=10192:com.viceworld.mobile.lite}}} m=CLOSE f=NONE leash=Surface(name=Task=9)/@0x90ba3ff sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=Surface(name=WallpaperWindowToken{7561cb3 token=android.os.Binder@5244a22})/@0x41c1934 - rotation-leash)/@0xee897d7 sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1080, 1920) d=0 r=1->0:-1}]}
+I/GoogleInputMethodService( 1674): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.viceworld.mobile.lite fieldId=0 fieldName=null extras=null}, true)
+D/CoreBackPreview(  549): Window{94a01ac u0 com.viceworld.mobile.lite/com.viceworld.mobile.lite.MainActivity}: Setting back callback null
+W/InputManager-JNI(  549): Input channel object '94a01ac com.viceworld.mobile.lite/com.viceworld.mobile.lite.MainActivity (client)' was disposed without first being removed with the input manager!
+I/ActivityManager(  549): Killing 6362:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i1 (adj 0): isolated not needed
